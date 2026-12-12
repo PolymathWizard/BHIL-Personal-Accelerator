@@ -1,0 +1,72 @@
+site_name: BHIL Personal Accelerator
+site_description: Find where AI pays in your own work, and build what compounds. Human-directed. AI-enabled. Commercially tested.
+site_url: https://polymathwizard.github.io/BHIL-Personal-Accelerator/
+repo_url: https://github.com/PolymathWizard/BHIL-Personal-Accelerator
+repo_name: PolymathWizard/BHIL-Personal-Accelerator
+copyright: Code MIT. Content CC BY 4.0. Barry Hurd Intelligence Lab.
+theme:
+  name: material
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+extra_css:
+  - stylesheets/bhil.css
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+nav:
+  - Home: index.md
+  - Guide:
+      - Getting started: getting-started.md
+      - The method: method.md
+      - Quick wins: quick-wins.md
+      - Second brain: second-brain.md
+      - Analysis tools: analysis-tools.md
+      - Leverage Finder: tools/leverage-finder.html
+      - Privacy and guardrails: privacy.md
+      - Example package: example-package.md
+      - Questions people ask: faq.md
+      - Status and evidence: status-and-evidence.md
+  - Prompts:
+      - Overview: prompts/index.md
+      - Quick start: prompts/quick-start.md
+      - P01 Canon Lock: prompts/P01-canon-lock.md
+      - P02 Intake and Consent: prompts/P02-intake-and-consent.md
+      - P03 Level Placement: prompts/P03-level-placement.md
+      - P04 Work Inventory: prompts/P04-work-inventory.md
+      - P05 Task Decomposition: prompts/P05-task-decomposition.md
+      - P06 Suitability Scoring: prompts/P06-suitability-scoring.md
+      - P07 Knowledge Architecture: prompts/P07-knowledge-architecture.md
+      - P08 Tool Gap Analysis: prompts/P08-tool-gap-analysis.md
+      - P09 Package Generation: prompts/P09-package-generation.md
+      - P10 Roadmap and Metrics: prompts/P10-roadmap-and-metrics.md
+      - P11 Re-Audit and Compound: prompts/P11-re-audit-and-compound.md
+      - Beginner library: prompts/library/beginner.md
+      - Intermediate library: prompts/library/intermediate.md
+      - Advanced library: prompts/library/advanced.md
+      - Expert library: prompts/library/expert.md
+  - Reference:
+      - Scoring rubric: reference/rubric.md
+      - The four levels: reference/levels.md
+      - The prompt set: reference/prompt-set.md
+      - Evidence tiers: evidence-tiers.md
+  - Decisions:
+      - ADR-001 Canonical source: adr/ADR-001-canonical-source.md
+      - ADR-002 Placement from artifacts: adr/ADR-002-placement-from-artifacts.md
+      - ADR-003 One skill, four levels: adr/ADR-003-one-skill-four-levels.md
+  - About: about.md
+exclude_docs: |
+  assets/src/

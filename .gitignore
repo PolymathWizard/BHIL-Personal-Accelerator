@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+site/
+engagements/*
+!engagements/.gitkeep
+node_modules/
+out/
+.DS_Store

@@ -1,0 +1,21 @@
+name: Suggestion
+description: A quick win, a prompt, an analysis tool or a level playbook improvement
+labels: ["type:suggestion", "status:triage"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The suggestion
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Which level is it for?
+      options: [Beginner, Intermediate, Advanced, Expert, All]
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Have you tried it? What happened?

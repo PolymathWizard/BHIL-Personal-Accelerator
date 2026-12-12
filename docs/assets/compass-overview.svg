@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="t d"><title id="t">COMPASS overview</title><desc id="d">Seven phases from Calibrate to Sustain run left to right. Below them, four levels rise from Beginner to Expert, each with the tools it assumes.</desc>
+<rect width="1200" height="600" fill="#FAFAF7"/>
+<text x="40" y="46" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#2E80B0" text-anchor="start" letter-spacing="2">THE METHOD</text>
+<text x="40" y="76" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#0A0A0A" text-anchor="start">Seven phases, eleven prompts, rules locked first</text>
+<rect x="40" y="104" width="149" height="118" fill="#0D1B2E" stroke="#0A0A0A" stroke-width="1"/>
+<text x="54" y="148" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="34" font-weight="500" fill="#FFFFFF" text-anchor="start">C</text>
+<text x="54" y="178" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#FFFFFF" text-anchor="start">Calibrate</text>
+<text x="54" y="202" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#C9D6E2" text-anchor="start">P01 P02 P03</text>
+<path d="M190 163.0 h9" stroke="#0A0A0A" stroke-width="1"/>
+<path d="M196 159.0 l5 4 l-5 4" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="201" y="104" width="149" height="118" fill="#FAFAF7" stroke="#0A0A0A" stroke-width="1"/>
+<text x="215" y="148" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="34" font-weight="500" fill="#2E80B0" text-anchor="start">O</text>
+<text x="215" y="178" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#0A0A0A" text-anchor="start">Observe</text>
+<text x="215" y="202" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#555555" text-anchor="start">P04</text>
+<path d="M351 163.0 h9" stroke="#0A0A0A" stroke-width="1"/>
+<path d="M357 159.0 l5 4 l-5 4" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="362" y="104" width="149" height="118" fill="#FAFAF7" stroke="#0A0A0A" stroke-width="1"/>
+<text x="376" y="148" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="34" font-weight="500" fill="#2E80B0" text-anchor="start">M</text>
+<text x="376" y="178" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#0A0A0A" text-anchor="start">Map</text>
+<text x="376" y="202" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#555555" text-anchor="start">P05</text>
+<path d="M512 163.0 h9" stroke="#0A0A0A" stroke-width="1"/>
+<path d="M518 159.0 l5 4 l-5 4" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="523" y="104" width="149" height="118" fill="#FAFAF7" stroke="#0A0A0A" stroke-width="1"/>
+<text x="537" y="148" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="34" font-weight="500" fill="#2E80B0" text-anchor="start">P</text>
+<text x="537" y="178" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#0A0A0A" text-anchor="start">Prioritize</text>
+<text x="537" y="202" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#555555" text-anchor="start">P06</text>
+<path d="M673 163.0 h9" stroke="#0A0A0A" stroke-width="1"/>
+<path d="M679 159.0 l5 4 l-5 4" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="684" y="104" width="149" height="118" fill="#FAFAF7" stroke="#0A0A0A" stroke-width="1"/>
+<text x="698" y="148" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="34" font-weight="500" fill="#2E80B0" text-anchor="start">A</text>
+<text x="698" y="178" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#0A0A0A" text-anchor="start">Architect</text>
+<text x="698" y="202" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#555555" text-anchor="start">P07 P08</text>
+<path d="M834 163.0 h9" stroke="#0A0A0A" stroke-width="1"/>
+<path d="M840 159.0 l5 4 l-5 4" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="845" y="104" width="149" height="118" fill="#FAFAF7" stroke="#0A0A0A" stroke-width="1"/>
+<text x="859" y="148" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="34" font-weight="500" fill="#2E80B0" text-anchor="start">S</text>
+<text x="859" y="178" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#0A0A0A" text-anchor="start">Ship</text>
+<text x="859" y="202" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#555555" text-anchor="start">P09 P10</text>
+<path d="M995 163.0 h9" stroke="#0A0A0A" stroke-width="1"/>
+<path d="M1001 159.0 l5 4 l-5 4" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="1006" y="104" width="149" height="118" fill="#FAFAF7" stroke="#0A0A0A" stroke-width="1"/>
+<text x="1020" y="148" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="34" font-weight="500" fill="#2E80B0" text-anchor="start">S</text>
+<text x="1020" y="178" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#0A0A0A" text-anchor="start">Sustain</text>
+<text x="1020" y="202" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#555555" text-anchor="start">P11</text>
+<text x="40" y="250" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#333333" text-anchor="start">A person approves after P02, P03, P06, P09. Gates can lower a result and never raise one.</text>
+<line x1="40" y1="270" x2="1160" y2="270" stroke="#0A0A0A" stroke-width="1"/>
+<text x="40" y="300" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#2E80B0" text-anchor="start" letter-spacing="2">THE LEVELS</text>
+<text x="40" y="330" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#0A0A0A" text-anchor="start">Placed from samples of your work, not from self-rating</text>
+<rect x="40" y="464" width="268" height="96" fill="#F1F1EC" stroke="#0A0A0A" stroke-width="1"/>
+<text x="54" y="490" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#444444" text-anchor="start" letter-spacing="1.5">INDEX 1 TO 25</text>
+<text x="54" y="518" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#0A0A0A" text-anchor="start">Beginner</text>
+<text x="54" y="542" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#444444" text-anchor="start">Any chat assistant</text>
+<rect x="324" y="434" width="268" height="126" fill="#E4ECF2" stroke="#0A0A0A" stroke-width="1"/>
+<text x="338" y="460" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#444444" text-anchor="start" letter-spacing="1.5">INDEX 26 TO 50</text>
+<text x="338" y="488" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#0A0A0A" text-anchor="start">Intermediate</text>
+<text x="338" y="512" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#444444" text-anchor="start">Projects, Custom instructions,</text>
+<text x="338" y="530" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#444444" text-anchor="start">Memory, File uploads</text>
+<rect x="608" y="404" width="268" height="156" fill="#2E80B0" stroke="#0A0A0A" stroke-width="1"/>
+<text x="622" y="430" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#DCE8F0" text-anchor="start" letter-spacing="1.5">INDEX 51 TO 75</text>
+<text x="622" y="458" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#FFFFFF" text-anchor="start">Advanced</text>
+<text x="622" y="482" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#DCE8F0" text-anchor="start">Skills, Connectors for files, mail</text>
+<text x="622" y="500" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#DCE8F0" text-anchor="start">and calendar, Scheduled tasks</text>
+<rect x="892" y="374" width="268" height="186" fill="#0D1B2E" stroke="#0A0A0A" stroke-width="1"/>
+<text x="906" y="400" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#DCE8F0" text-anchor="start" letter-spacing="1.5">INDEX 76 TO 100</text>
+<text x="906" y="428" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#FFFFFF" text-anchor="start">Expert</text>
+<text x="906" y="452" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#DCE8F0" text-anchor="start">Claude Code, Subagents, Hooks, MCP</text>
+<text x="906" y="470" font-family="'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#DCE8F0" text-anchor="start">servers</text>
+</svg>

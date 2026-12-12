@@ -1,0 +1,2 @@
+task,per_month,minutes,structure,context,checkability,safety,value,regulated,frontier,core_skill,evidence,notes
+Example: weekly status report,4,60,4,4,4,4,3,no,no,no,STATED,Delete this row. per_month is times a month and minutes is minutes each time. The five middle columns are 1 to 5.

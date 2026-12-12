@@ -1,0 +1,10 @@
+{
+  "name": "personal-accelerator",
+  "description": "BHIL Personal Accelerator: audits how a person works and builds a level-appropriate AI implementation package with a ranked, scored opportunity list.",
+  "version": "0.1.0",
+  "author": {"name": "Barry Hurd Intelligence Lab", "url": "https://barryhurd.com"},
+  "homepage": "https://github.com/PolymathWizard/BHIL-Personal-Accelerator",
+  "repository": "https://github.com/PolymathWizard/BHIL-Personal-Accelerator",
+  "license": "MIT",
+  "keywords": ["ai-adoption", "workflow-audit", "second-brain", "productivity", "bhil"]
+}

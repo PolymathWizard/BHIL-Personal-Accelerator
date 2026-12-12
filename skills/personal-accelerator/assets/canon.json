@@ -1,0 +1,644 @@
+{
+  "meta": {
+    "name": "BHIL Personal Accelerator",
+    "ref": "ACCEL-001",
+    "version": "0.1.0",
+    "status": "DRAFT",
+    "method": "COMPASS",
+    "tagline": "Find where AI pays. Build what compounds.",
+    "canon_note": "Single source of truth. Edit this file, then run python3 tools/build.py. Never hand-edit a derived file."
+  },
+  "evidence_tiers": [
+    {
+      "tag": "VERIFIED",
+      "meaning": "Seen directly in an artifact: a file, a log, a calendar entry, a saved prompt.",
+      "example": "The time log shows the weekly status report took 55 minutes on four Fridays."
+    },
+    {
+      "tag": "CORROBORATED",
+      "meaning": "Two or more independent artifacts agree.",
+      "example": "The calendar recurrence and the folder of dated reports both show a weekly cadence."
+    },
+    {
+      "tag": "STATED",
+      "meaning": "The person said so, or a vendor said so about its own product. Not checked.",
+      "example": "The user says invoicing takes about two hours a month."
+    },
+    {
+      "tag": "UNCORROBORATED",
+      "meaning": "One weak signal with nothing behind it yet.",
+      "example": "A single file name suggests a quarterly board pack."
+    },
+    {
+      "tag": "INFERENCE",
+      "meaning": "A conclusion the analyst drew. Always shown with what it rests on.",
+      "example": "Projected hours saved, because it depends on an assumed review time."
+    }
+  ],
+  "phases": [
+    {
+      "letter": "C",
+      "name": "Calibrate",
+      "question": "What are the rules, what may I look at, and where are you starting from?"
+    },
+    {
+      "letter": "O",
+      "name": "Observe",
+      "question": "What do you actually do, according to the evidence?"
+    },
+    {
+      "letter": "M",
+      "name": "Map",
+      "question": "What are the steps inside that work, and where does judgment sit?"
+    },
+    {
+      "letter": "P",
+      "name": "Prioritize",
+      "question": "Which tasks pay back the most, and which should stay human?"
+    },
+    {
+      "letter": "A",
+      "name": "Architect",
+      "question": "What knowledge setup and tools does that need, at the smallest size that works?"
+    },
+    {
+      "letter": "S",
+      "name": "Ship",
+      "question": "What exactly do you do in the next 30, 60 and 90 days?"
+    },
+    {
+      "letter": "S",
+      "name": "Sustain",
+      "question": "What changed, what gets retired, and what did we learn?"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "P01",
+      "phase": "Calibrate",
+      "name": "Canon Lock",
+      "goal": "Fix the scoring rules before any data is collected.",
+      "checkpoint": false
+    },
+    {
+      "id": "P02",
+      "phase": "Calibrate",
+      "name": "Intake and Consent",
+      "goal": "Capture role, goals, constraints and exactly what may be read.",
+      "checkpoint": true
+    },
+    {
+      "id": "P03",
+      "phase": "Calibrate",
+      "name": "Level Placement",
+      "goal": "Place the person on the four-level ladder from artifacts.",
+      "checkpoint": true
+    },
+    {
+      "id": "P04",
+      "phase": "Observe",
+      "name": "Work Inventory",
+      "goal": "Build the list of recurring tasks from real evidence.",
+      "checkpoint": false
+    },
+    {
+      "id": "P05",
+      "phase": "Map",
+      "name": "Task Decomposition",
+      "goal": "Break the top workflows into steps and mark the judgment points.",
+      "checkpoint": false
+    },
+    {
+      "id": "P06",
+      "phase": "Prioritize",
+      "name": "Suitability Scoring",
+      "goal": "Score every task on the locked rubric and rank the opportunities.",
+      "checkpoint": true
+    },
+    {
+      "id": "P07",
+      "phase": "Architect",
+      "name": "Knowledge Architecture",
+      "goal": "Recommend the lightest second-brain setup that fits the level.",
+      "checkpoint": false
+    },
+    {
+      "id": "P08",
+      "phase": "Architect",
+      "name": "Tool Gap Analysis",
+      "goal": "Name the smallest tool that delivers each top opportunity.",
+      "checkpoint": false
+    },
+    {
+      "id": "P09",
+      "phase": "Ship",
+      "name": "Package Generation",
+      "goal": "Write the implementation package for the person's level.",
+      "checkpoint": true
+    },
+    {
+      "id": "P10",
+      "phase": "Ship",
+      "name": "Roadmap and Metrics",
+      "goal": "Sequence 30, 60 and 90 days and set a baseline to measure against.",
+      "checkpoint": false
+    },
+    {
+      "id": "P11",
+      "phase": "Sustain",
+      "name": "Re-Audit and Compound",
+      "goal": "Compare against the baseline, retire what is unused, codify one lesson.",
+      "checkpoint": false
+    }
+  ],
+  "suitability": {
+    "formula": "score = sum over dimensions of weight x (points - 1) / 4, rounded half up, floored at 1",
+    "dimensions": [
+      {
+        "id": "frequency",
+        "label": "Frequency",
+        "weight": 15,
+        "source": "derived from per_month",
+        "anchors": {
+          "1": "Yearly or ad hoc",
+          "2": "A few times a year",
+          "3": "Monthly",
+          "4": "Weekly",
+          "5": "Daily or several times a week"
+        }
+      },
+      {
+        "id": "time_cost",
+        "label": "Time per occurrence",
+        "weight": 15,
+        "source": "derived from minutes",
+        "anchors": {
+          "1": "Under 10 minutes",
+          "2": "10 to 29 minutes",
+          "3": "30 to 60 minutes",
+          "4": "1 to 3 hours",
+          "5": "More than 3 hours"
+        }
+      },
+      {
+        "id": "structure",
+        "label": "Structure",
+        "weight": 15,
+        "source": "scored 1 to 5",
+        "anchors": {
+          "1": "Different every time",
+          "2": "Loose pattern",
+          "3": "Same shape, different content",
+          "4": "Mostly follows a template",
+          "5": "Templated and rule based"
+        }
+      },
+      {
+        "id": "context",
+        "label": "Context available",
+        "weight": 10,
+        "source": "scored 1 to 5",
+        "anchors": {
+          "1": "Lives in someone's head",
+          "2": "Mostly verbal or in chat",
+          "3": "Scattered across tools",
+          "4": "In files, some cleanup needed",
+          "5": "In files or connected apps an AI can read"
+        }
+      },
+      {
+        "id": "checkability",
+        "label": "Checkability",
+        "weight": 15,
+        "source": "scored 1 to 5",
+        "anchors": {
+          "1": "Cannot tell if it is wrong without redoing it",
+          "2": "Needs an expert read of everything",
+          "3": "Spot checks catch most errors",
+          "4": "A checklist catches errors",
+          "5": "Objectively checkable against a source, a test or a total"
+        }
+      },
+      {
+        "id": "safety",
+        "label": "Safety and reversibility",
+        "weight": 15,
+        "source": "scored 1 to 5",
+        "anchors": {
+          "1": "Irreversible, regulated or reputational",
+          "2": "Goes to customers with little review",
+          "3": "Internal, fixable with effort",
+          "4": "Reviewed before it leaves",
+          "5": "Draft only, easily undone"
+        }
+      },
+      {
+        "id": "value",
+        "label": "Value",
+        "weight": 15,
+        "source": "scored 1 to 5",
+        "anchors": {
+          "1": "Low-stakes chore",
+          "2": "Useful housekeeping",
+          "3": "Supports revenue or quality",
+          "4": "Directly affects revenue or quality",
+          "5": "Core to revenue, quality or strategy"
+        }
+      }
+    ],
+    "derive": {
+      "frequency": {
+        "field": "per_month",
+        "below": [
+          [
+            0.25,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            12,
+            4
+          ]
+        ],
+        "otherwise": 5
+      },
+      "time_cost": {
+        "field": "minutes",
+        "below": [
+          [
+            10,
+            1
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            61,
+            3
+          ],
+          [
+            181,
+            4
+          ]
+        ],
+        "otherwise": 5
+      }
+    },
+    "dispositions": [
+      {
+        "id": "AUTOMATE",
+        "label": "Automate",
+        "min": 80,
+        "max": 100,
+        "time_kept": 0.1,
+        "meaning": "Hand the whole task to a skill, a scheduled task or a workflow, and keep a review step."
+      },
+      {
+        "id": "BUILD",
+        "label": "Build a reusable tool",
+        "min": 60,
+        "max": 79,
+        "time_kept": 0.4,
+        "meaning": "Make a saved prompt, a Project or a skill for it. You still run it and review it."
+      },
+      {
+        "id": "ASSIST",
+        "label": "Assist",
+        "min": 40,
+        "max": 59,
+        "time_kept": 0.7,
+        "meaning": "Use AI for drafts and checks inside the task. You do the task."
+      },
+      {
+        "id": "KEEP_HUMAN",
+        "label": "Keep human",
+        "min": 1,
+        "max": 39,
+        "time_kept": 1.0,
+        "meaning": "Leave it alone for now. Look again next quarter, because the tools keep moving."
+      }
+    ],
+    "gates": [
+      {
+        "id": "G1",
+        "name": "Regulated data",
+        "trigger": "regulated = yes",
+        "effect": "KEEP_HUMAN",
+        "plain": "The task touches health, personal, financial or client-confidential data and there is no approved place to process it. Keep it human, or strip the sensitive parts first."
+      },
+      {
+        "id": "G2",
+        "name": "Frontier risk",
+        "trigger": "frontier = yes",
+        "effect": "ASSIST",
+        "plain": "The task needs new quantitative judgment, facts that cannot be looked up, or subtle cause-and-effect reasoning. AI can assist. It does not run the task."
+      },
+      {
+        "id": "G3",
+        "name": "Core skill",
+        "trigger": "core_skill = yes",
+        "effect": "BUILD",
+        "plain": "This is the expertise people pay you for. Build tools that keep you in the loop. Do not automate it away."
+      },
+      {
+        "id": "G4",
+        "name": "Unverifiable",
+        "trigger": "checkability <= 2",
+        "effect": "ASSIST",
+        "plain": "If you cannot cheaply tell when the output is wrong, the task is not ready to hand over."
+      },
+      {
+        "id": "G5",
+        "name": "Irreversible",
+        "trigger": "safety = 1",
+        "effect": "ASSIST",
+        "plain": "A mistake here cannot be undone. A person makes the final move."
+      }
+    ],
+    "ten_x": {
+      "rule": "A task is a 10X candidate when its final disposition is AUTOMATE after every gate.",
+      "why": "AUTOMATE assumes you keep one tenth of the time for review, which is a tenfold change on that task. It is a planning assumption tagged INFERENCE, not a promise, and it applies to single tasks, never to a whole job."
+    }
+  },
+  "maturity": {
+    "formula": "index = sum over dimensions of weight x points / 4, rounded half up, floored at 1",
+    "dimensions": [
+      {
+        "id": "delegation",
+        "label": "Delegation",
+        "weight": 15,
+        "question": "Do you decide on purpose what goes to AI and what does not?",
+        "levels": {
+          "0": "No pattern. Uses AI when it comes to mind.",
+          "1": "Uses AI for one or two kinds of task.",
+          "2": "Can name tasks that go to AI and tasks that never do.",
+          "3": "Has a written list and picks the right tool for each.",
+          "4": "Reviews and updates that list on a schedule."
+        },
+        "artifact": "A written do and do-not list, or a task list tagged by disposition."
+      },
+      {
+        "id": "description",
+        "label": "Description",
+        "weight": 15,
+        "question": "Can you tell AI what you want well enough to get it the first or second time?",
+        "levels": {
+          "0": "One-line requests.",
+          "1": "Adds some background when the first answer misses.",
+          "2": "Gives role, context, examples and the output format up front.",
+          "3": "Keeps reusable prompts or custom instructions.",
+          "4": "Maintains a tested prompt or skill library that others can use."
+        },
+        "artifact": "A saved prompt, custom instructions, or a skill file."
+      },
+      {
+        "id": "discernment",
+        "label": "Discernment",
+        "weight": 20,
+        "question": "Do you check AI output, and can you show a time it was wrong and you caught it?",
+        "levels": {
+          "0": "Uses output as it comes.",
+          "1": "Reads it over.",
+          "2": "Checks facts and numbers against a source.",
+          "3": "Uses a checklist or rubric for recurring outputs.",
+          "4": "Runs repeatable tests or a second reviewer on important outputs."
+        },
+        "artifact": "A checklist, a corrected draft, or a note of an error you caught."
+      },
+      {
+        "id": "diligence",
+        "label": "Diligence",
+        "weight": 15,
+        "question": "Do you know what data you may share, and do you say when AI helped?",
+        "levels": {
+          "0": "Has not thought about it.",
+          "1": "Avoids obviously sensitive data.",
+          "2": "Knows the employer or client policy and follows it.",
+          "3": "Has written data rules and a disclosure habit.",
+          "4": "Enforces the rules with settings, hooks or reviews."
+        },
+        "artifact": "A data-handling note, a policy link, or a settings screenshot."
+      },
+      {
+        "id": "systems",
+        "label": "Systems",
+        "weight": 20,
+        "question": "Does your AI already know your work, or do you re-explain it every time?",
+        "levels": {
+          "0": "Starts from a blank chat every time.",
+          "1": "Pastes the same background repeatedly.",
+          "2": "Uses a Project or a context file for at least one workflow.",
+          "3": "Several Projects or context files, kept current.",
+          "4": "A maintained knowledge base that AI reads and helps keep clean."
+        },
+        "artifact": "A Project with knowledge files, a context file, or a notes vault in use."
+      },
+      {
+        "id": "automation",
+        "label": "Automation and building",
+        "weight": 15,
+        "question": "Does anything run without you typing the request each time?",
+        "levels": {
+          "0": "Nothing.",
+          "1": "Copies and pastes between tools by hand.",
+          "2": "Uses one connector or one saved workflow.",
+          "3": "Runs skills, connectors or scheduled tasks every week.",
+          "4": "Builds and tests agents, skills or plugins."
+        },
+        "artifact": "A skill, a scheduled task, a connected app, or an automation log."
+      }
+    ],
+    "confidence": {
+      "verified_needed": 4,
+      "counts_as_verified": [
+        "VERIFIED",
+        "CORROBORATED"
+      ],
+      "rule": "Confidence is High when at least four dimensions rest on VERIFIED or CORROBORATED evidence. Otherwise confidence is Low and the working level is one below the computed level."
+    },
+    "flags": [
+      {
+        "id": "SELF_AUTOMATION",
+        "when": "automation >= 3 and discernment <= 1",
+        "plain": "Automating a lot while checking little. Slow down and add review steps before adding automation."
+      }
+    ]
+  },
+  "tiers": [
+    {
+      "id": "beginner",
+      "label": "Beginner",
+      "min": 1,
+      "max": 25,
+      "entry": "Occasional chat use. No reusable prompts or setups yet.",
+      "tools": [
+        "Any chat assistant"
+      ],
+      "agent_does": [
+        "Guided interview",
+        "Inventory from a described week and three pasted samples",
+        "Picks the top three tasks",
+        "Teaches checking habits on the person's own examples"
+      ],
+      "agent_does_not": [
+        "Connect to email, files or calendar",
+        "Set up any automation",
+        "Recommend a note-taking overhaul"
+      ],
+      "deliverables": [
+        "One-page personal AI profile",
+        "Three opportunity cards",
+        "Ten starter prompts built from the person's own tasks",
+        "Checking checklist",
+        "Privacy do and do-not card",
+        "30-day plan"
+      ],
+      "opportunity_cap": 3,
+      "graduation": [
+        "Three prompts reused at least five times each",
+        "One AI error caught and written down",
+        "Index of 26 or more at re-audit"
+      ]
+    },
+    {
+      "id": "intermediate",
+      "label": "Intermediate",
+      "min": 26,
+      "max": 50,
+      "entry": "Weekly use. A few saved prompts. Re-explains context often.",
+      "tools": [
+        "Projects",
+        "Custom instructions",
+        "Memory",
+        "File uploads"
+      ],
+      "agent_does": [
+        "Reads project lists and thread titles with consent",
+        "Builds a Project per top workflow",
+        "Drafts custom instructions",
+        "Sets up a simple folder structure"
+      ],
+      "agent_does_not": [
+        "Schedule anything",
+        "Write code",
+        "Read message bodies by default"
+      ],
+      "deliverables": [
+        "Everything in Beginner",
+        "Workflow map",
+        "Ranked list of ten opportunities",
+        "Two or three Project setups with instruction templates",
+        "Simple knowledge structure",
+        "30 and 60-day plan"
+      ],
+      "opportunity_cap": 10,
+      "graduation": [
+        "Two Projects used weekly for 30 days",
+        "Custom instructions revised at least once",
+        "Index of 51 or more at re-audit"
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "min": 51,
+      "max": 75,
+      "entry": "Projects in active use. Some custom instructions. One or two connected apps.",
+      "tools": [
+        "Skills",
+        "Connectors for files, mail and calendar",
+        "Scheduled tasks"
+      ],
+      "agent_does": [
+        "Inventory from connected apps, metadata first",
+        "Designs two or three skills",
+        "Specifies one recurring scheduled task",
+        "Drafts a context file"
+      ],
+      "agent_does_not": [
+        "Send, publish or delete without a person approving",
+        "Write custom code beyond small skill scripts"
+      ],
+      "deliverables": [
+        "Everything in Intermediate",
+        "Skill backlog with two or three drafted skills",
+        "Connector plan",
+        "Scheduled task specifications",
+        "Context file draft",
+        "Metrics sheet",
+        "30, 60 and 90-day plan"
+      ],
+      "opportunity_cap": 15,
+      "graduation": [
+        "One skill that triggers reliably and passes three test cases",
+        "One scheduled task running 30 days with no silent failure",
+        "Index of 76 or more at re-audit"
+      ]
+    },
+    {
+      "id": "expert",
+      "label": "Expert",
+      "min": 76,
+      "max": 100,
+      "entry": "Builds skills, agents or automations and maintains context files.",
+      "tools": [
+        "Claude Code",
+        "Subagents",
+        "Hooks",
+        "MCP servers",
+        "Plugins",
+        "Evals",
+        "Git"
+      ],
+      "agent_does": [
+        "Full audit of repos, vault and connected apps using subagents",
+        "Red-team pass on the top five scores",
+        "Scaffolds skills, plugins, guardrail hooks and an eval suite",
+        "Sets up the recurring re-audit"
+      ],
+      "agent_does_not": [
+        "Take external actions without hooks and approval gates",
+        "Merge its own changes to the canon"
+      ],
+      "deliverables": [
+        "Everything in Advanced",
+        "Multi-agent architecture",
+        "Plugin scaffold",
+        "Hooks policy",
+        "Eval harness",
+        "Compiled knowledge base schema",
+        "Re-audit routine",
+        "Canon change log"
+      ],
+      "opportunity_cap": 25,
+      "graduation": [
+        "No further level. Re-audit quarterly and contribute improvements back to the canon."
+      ]
+    }
+  ],
+  "package_sections": [
+    "Personal AI Profile",
+    "Workflow Map",
+    "Ranked Opportunity List",
+    "Starter Prompt Library",
+    "Project and Instruction Templates",
+    "Second Brain Recommendation",
+    "Skill and Automation Backlog",
+    "Guardrails and Privacy Checklist",
+    "Metrics",
+    "Roadmap and Re-Audit Date"
+  ],
+  "reaudit": {
+    "sweep_days": 30,
+    "replacement_days": 90,
+    "rule": "Every 30 days compare against the baseline, retire what is unused and codify one lesson into a prompt, a rule or a check. Re-place the level every 90 days."
+  }
+}

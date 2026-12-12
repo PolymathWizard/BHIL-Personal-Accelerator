@@ -1,0 +1,11 @@
+task,per_month,minutes,structure,context,checkability,safety,value,regulated,frontier,core_skill,evidence,notes
+Weekly client status report,4.3,55,5,5,5,4,4,no,no,no,VERIFIED,Numbers come from the project tracker and are reviewed before sending
+Meeting notes and action items,13,20,5,5,4,5,3,no,no,no,VERIFIED,Transcripts exist for every call
+Client email replies,21.7,38,2,4,3,2,4,no,no,no,VERIFIED,Tone matters and replies go straight to clients
+Project scoping proposal,3.3,150,3,3,3,4,5,no,no,yes,VERIFIED,Scoping is the judgment clients pay for
+Invoice reconciliation,1.1,120,5,4,5,3,2,yes,no,no,UNCORROBORATED,Client billing data with no approved place to process it yet
+Freelancer scheduling,4.3,45,3,3,4,3,2,no,no,no,VERIFIED,Availability lives in three places
+Hiring interview debrief,2.2,58,3,2,2,3,4,no,no,no,UNCORROBORATED,Mostly impressions held in memory
+Team one-to-ones,4.3,30,1,1,1,2,5,no,no,no,VERIFIED,Listening is the work
+Quarterly board summary,0.33,240,4,4,4,4,4,no,no,no,STATED,Described by Maya and not in the log window
+Pricing a new retainer,0.5,90,3,3,3,4,5,no,yes,no,STATED,New quantitative judgment each time

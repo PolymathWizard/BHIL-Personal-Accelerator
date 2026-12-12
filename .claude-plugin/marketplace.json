@@ -1,0 +1,13 @@
+{
+  "name": "bhil-personal-accelerator",
+  "owner": {"name": "Barry Hurd Intelligence Lab", "url": "https://barryhurd.com"},
+  "metadata": {"description": "BHIL Personal Accelerator skill", "version": "0.1.0"},
+  "plugins": [
+    {
+      "name": "personal-accelerator",
+      "source": "./",
+      "description": "Audits how a person works and builds a level-appropriate AI implementation package.",
+      "version": "0.1.0"
+    }
+  ]
+}

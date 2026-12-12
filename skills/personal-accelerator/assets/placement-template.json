@@ -1,0 +1,42 @@
+{
+  "person": "Your name",
+  "dimensions": {
+    "delegation": {
+      "observed": 0,
+      "stated": null,
+      "evidence": "STATED",
+      "artifact": ""
+    },
+    "description": {
+      "observed": 0,
+      "stated": null,
+      "evidence": "STATED",
+      "artifact": ""
+    },
+    "discernment": {
+      "observed": 0,
+      "stated": null,
+      "evidence": "STATED",
+      "artifact": ""
+    },
+    "diligence": {
+      "observed": 0,
+      "stated": null,
+      "evidence": "STATED",
+      "artifact": ""
+    },
+    "systems": {
+      "observed": 0,
+      "stated": null,
+      "evidence": "STATED",
+      "artifact": ""
+    },
+    "automation": {
+      "observed": 0,
+      "stated": null,
+      "evidence": "STATED",
+      "artifact": ""
+    }
+  },
+  "how_to_fill": "observed is 0 to 4 from the level descriptions in references/02-placement.md and counts only what an artifact shows. stated is the person's own rating. evidence is VERIFIED, CORROBORATED, STATED, UNCORROBORATED or INFERENCE."
+}

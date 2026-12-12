@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leverage Finder | BHIL Personal Accelerator</title>
+<style>
+  :root { --ink:#0A0A0A; --navy:#0D1B2E; --blue:#2E80B0; --line:#D9D9D4; --paper:#FAFAF7; --soft:#F1F1EC; --warn:#8A4B00; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { background:var(--navy); color:#fff; padding:28px 24px; }
+  header h1 { margin:0 0 6px; font-weight:500; font-size:1.7rem; }
+  header p { margin:0; color:#C9D6E2; max-width:70ch; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  h2 { font-weight:500; font-size:1.2rem; border-top:1px solid var(--ink); padding-top:14px; margin:34px 0 10px; }
+  .mono, th, label.small { font-family:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+  .note { color:#444; max-width:75ch; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px 18px; }
+  label { display:block; font-size:.9rem; margin-bottom:4px; }
+  input[type=text], input[type=number], select { width:100%; padding:8px; border:1px solid #999; border-radius:0; background:#fff; font:inherit; }
+  .checks label { display:flex; gap:8px; align-items:flex-start; margin:6px 0; }
+  button { font:inherit; padding:9px 16px; border:1px solid var(--ink); background:var(--ink); color:#fff; border-radius:0; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--ink); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--blue); outline-offset:1px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:760px; }
+  th { text-align:left; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); padding:8px 8px; border-top:1px solid var(--ink); }
+  td { padding:9px 8px; border-top:1px solid var(--line); vertical-align:top; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .tag { display:inline-block; padding:1px 7px; border:1px solid var(--ink); font-size:.8rem; white-space:nowrap; }
+  .tag.AUTOMATE { background:var(--ink); color:#fff; }
+  .tag.BUILD { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .tag.ASSIST { background:var(--soft); }
+  .tag.KEEP_HUMAN { border-style:dashed; }
+  .tenx { color:var(--blue); font-weight:600; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin:12px 0; }
+  .stat { border-top:1px solid var(--ink); padding-top:8px; }
+  .stat b { display:block; font-size:1.6rem; font-weight:500; }
+  .stat span { font-size:.85rem; color:#444; }
+  details { margin-top:6px; font-size:.88rem; color:#333; }
+  .warn { color:var(--warn); }
+  footer { max-width:1100px; margin:20px auto 40px; padding:0 24px; color:#555; font-size:.85rem; }
+  @media (max-width:560px) { main { padding:16px; } header { padding:20px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Leverage Finder</h1>
+  <p>List the things you do again and again. This page scores each one and shows where AI help is most likely to pay off, and where it should stay out. Nothing you type leaves this page.</p>
+</header>
+<main>
+  <p class="note mono" id="canonline"></p>
+
+  <h2>1. Add a task</h2>
+  <form id="form" autocomplete="off">
+    <div class="grid">
+      <div style="grid-column:1/-1"><label for="task">What is the task?</label><input type="text" id="task" required placeholder="Weekly client status report"></div>
+      <div><label for="per_month">Times a month</label><input type="number" id="per_month" min="0" step="0.1" required placeholder="4"></div>
+      <div><label for="minutes">Minutes each time</label><input type="number" id="minutes" min="1" step="1" required placeholder="60"></div>
+      <div><label for="structure">How similar is it each time?</label><select id="structure"></select></div>
+      <div><label for="context">Where does the information live?</label><select id="context"></select></div>
+      <div><label for="checkability">How easy is it to spot a mistake?</label><select id="checkability"></select></div>
+      <div><label for="safety">What happens if it goes wrong?</label><select id="safety"></select></div>
+      <div><label for="value">How much does it matter?</label><select id="value"></select></div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="regulated"> It uses health, personal, financial or client-confidential data and I have no approved place to process that.</label>
+      <label><input type="checkbox" id="frontier"> It needs new number judgment, facts that cannot be looked up, or subtle cause-and-effect reasoning.</label>
+      <label><input type="checkbox" id="core_skill"> It is the core expertise people pay me for.</label>
+    </div>
+    <div class="row"><button type="submit">Add task</button><button type="button" class="ghost" id="sample">Load a sample</button></div>
+  </form>
+
+  <h2>2. Your ranked list</h2>
+  <div class="stats" id="stats"></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Task</th><th>Score</th><th>What to do</th><th>Hours a year now</th><th>Hours back (estimate)</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7">No tasks yet. Add your first one above.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="row">
+    <button type="button" class="ghost" id="export">Download as CSV</button>
+    <button type="button" class="ghost" id="clear">Clear all</button>
+  </div>
+
+  <h2>3. How to read it</h2>
+  <div id="legend" class="note"></div>
+  <p class="note"><strong>Hours back is an estimate.</strong> It multiplies the time you spend today by an assumed share saved for each recommendation. Try the top one for 30 days and measure it before you rely on the number. A 10X candidate is a single task that scores high enough to hand over with a review step. It is never a promise about your whole job.</p>
+</main>
+<footer>BHIL Personal Accelerator. Human-Directed. AI-Enabled. Commercially Tested. Your list is saved in this browser only, if the browser allows it. The CSV works with <span class="mono">accelerate.py score</span>.</footer>
+
+<!-- CANON-START -->
+<script id="canon" type="application/json">
+{
+ "meta": {
+  "name": "BHIL Personal Accelerator",
+  "ref": "ACCEL-001",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "method": "COMPASS",
+  "tagline": "Find where AI pays. Build what compounds.",
+  "canon_note": "Single source of truth. Edit this file, then run python3 tools/build.py. Never hand-edit a derived file."
+ },
+ "suitability": {
+  "formula": "score = sum over dimensions of weight x (points - 1) / 4, rounded half up, floored at 1",
+  "dimensions": [
+   {
+    "id": "frequency",
+    "label": "Frequency",
+    "weight": 15,
+    "source": "derived from per_month",
+    "anchors": {
+     "1": "Yearly or ad hoc",
+     "2": "A few times a year",
+     "3": "Monthly",
+     "4": "Weekly",
+     "5": "Daily or several times a week"
+    }
+   },
+   {
+    "id": "time_cost",
+    "label": "Time per occurrence",
+    "weight": 15,
+    "source": "derived from minutes",
+    "anchors": {
+     "1": "Under 10 minutes",
+     "2": "10 to 29 minutes",
+     "3": "30 to 60 minutes",
+     "4": "1 to 3 hours",
+     "5": "More than 3 hours"
+    }
+   },
+   {
+    "id": "structure",
+    "label": "Structure",
+    "weight": 15,
+    "source": "scored 1 to 5",
+    "anchors": {
+     "1": "Different every time",
+     "2": "Loose pattern",
+     "3": "Same shape, different content",
+     "4": "Mostly follows a template",
+     "5": "Templated and rule based"
+    }
+   },
+   {
+    "id": "context",
+    "label": "Context available",
+    "weight": 10,
+    "source": "scored 1 to 5",
+    "anchors": {
+     "1": "Lives in someone's head",
+     "2": "Mostly verbal or in chat",
+     "3": "Scattered across tools",
+     "4": "In files, some cleanup needed",
+     "5": "In files or connected apps an AI can read"
+    }
+   },
+   {
+    "id": "checkability",
+    "label": "Checkability",
+    "weight": 15,
+    "source": "scored 1 to 5",
+    "anchors": {
+     "1": "Cannot tell if it is wrong without redoing it",
+     "2": "Needs an expert read of everything",
+     "3": "Spot checks catch most errors",
+     "4": "A checklist catches errors",
+     "5": "Objectively checkable against a source, a test or a total"
+    }
+   },
+   {
+    "id": "safety",
+    "label": "Safety and reversibility",
+    "weight": 15,
+    "source": "scored 1 to 5",
+    "anchors": {
+     "1": "Irreversible, regulated or reputational",
+     "2": "Goes to customers with little review",
+     "3": "Internal, fixable with effort",
+     "4": "Reviewed before it leaves",
+     "5": "Draft only, easily undone"
+    }
+   },
+   {
+    "id": "value",
+    "label": "Value",
+    "weight": 15,
+    "source": "scored 1 to 5",
+    "anchors": {
+     "1": "Low-stakes chore",
+     "2": "Useful housekeeping",
+     "3": "Supports revenue or quality",
+     "4": "Directly affects revenue or quality",
+     "5": "Core to revenue, quality or strategy"
+    }
+   }
+  ],
+  "derive": {
+   "frequency": {
+    "field": "per_month",
+    "below": [
+     [
+      0.25,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    "otherwise": 5
+   },
+   "time_cost": {
+    "field": "minutes",
+    "below": [
+     [
+      10,
+      1
+     ],
+     [
+      30,
+      2
+     ],
+     [
+      61,
+      3
+     ],
+     [
+      181,
+      4
+     ]
+    ],
+    "otherwise": 5
+   }
+  },
+  "dispositions": [
+   {
+    "id": "AUTOMATE",
+    "label": "Automate",
+    "min": 80,
+    "max": 100,
+    "time_kept": 0.1,
+    "meaning": "Hand the whole task to a skill, a scheduled task or a workflow, and keep a review step."
+   },
+   {
+    "id": "BUILD",
+    "label": "Build a reusable tool",
+    "min": 60,
+    "max": 79,
+    "time_kept": 0.4,
+    "meaning": "Make a saved prompt, a Project or a skill for it. You still run it and review it."
+   },
+   {
+    "id": "ASSIST",
+    "label": "Assist",
+    "min": 40,
+    "max": 59,
+    "time_kept": 0.7,
+    "meaning": "Use AI for drafts and checks inside the task. You do the task."
+   },
+   {
+    "id": "KEEP_HUMAN",
+    "label": "Keep human",
+    "min": 1,
+    "max": 39,
+    "time_kept": 1.0,
+    "meaning": "Leave it alone for now. Look again next quarter, because the tools keep moving."
+   }
+  ],
+  "gates": [
+   {
+    "id": "G1",
+    "name": "Regulated data",
+    "trigger": "regulated = yes",
+    "effect": "KEEP_HUMAN",
+    "plain": "The task touches health, personal, financial or client-confidential data and there is no approved place to process it. Keep it human, or strip the sensitive parts first."
+   },
+   {
+    "id": "G2",
+    "name": "Frontier risk",
+    "trigger": "frontier = yes",
+    "effect": "ASSIST",
+    "plain": "The task needs new quantitative judgment, facts that cannot be looked up, or subtle cause-and-effect reasoning. AI can assist. It does not run the task."
+   },
+   {
+    "id": "G3",
+    "name": "Core skill",
+    "trigger": "core_skill = yes",
+    "effect": "BUILD",
+    "plain": "This is the expertise people pay you for. Build tools that keep you in the loop. Do not automate it away."
+   },
+   {
+    "id": "G4",
+    "name": "Unverifiable",
+    "trigger": "checkability <= 2",
+    "effect": "ASSIST",
+    "plain": "If you cannot cheaply tell when the output is wrong, the task is not ready to hand over."
+   },
+   {
+    "id": "G5",
+    "name": "Irreversible",
+    "trigger": "safety = 1",
+    "effect": "ASSIST",
+    "plain": "A mistake here cannot be undone. A person makes the final move."
+   }
+  ],
+  "ten_x": {
+   "rule": "A task is a 10X candidate when its final disposition is AUTOMATE after every gate.",
+   "why": "AUTOMATE assumes you keep one tenth of the time for review, which is a tenfold change on that task. It is a planning assumption tagged INFERENCE, not a promise, and it applies to single tasks, never to a whole job."
+  }
+ }
+}
+</script>
+<!-- CANON-END -->
+<script>
+// SCORE-START
+// Mirrors skills/personal-accelerator/scripts/accel_core.py. tools/selftest.py runs both and compares.
+var ORDER = ["KEEP_HUMAN", "ASSIST", "BUILD", "AUTOMATE"];
+function halfUp(x) { return Math.floor(x + 0.5); }
+function derivePoints(canon, dim, value) {
+  var rule = canon.suitability.derive[dim];
+  for (var i = 0; i < rule.below.length; i++) { if (value < rule.below[i][0]) return rule.below[i][1]; }
+  return rule.otherwise;
+}
+function bandOf(canon, score) {
+  var d = canon.suitability.dispositions;
+  for (var i = 0; i < d.length; i++) { if (score >= d[i].min && score <= d[i].max) return d[i].id; }
+  return "KEEP_HUMAN";
+}
+function capAt(current, ceiling) { return ORDER[Math.min(ORDER.indexOf(current), ORDER.indexOf(ceiling))]; }
+function scoreTask(canon, t) {
+  var points = { frequency: derivePoints(canon, "frequency", Number(t.per_month)), time_cost: derivePoints(canon, "time_cost", Number(t.minutes)) };
+  ["structure", "context", "checkability", "safety", "value"].forEach(function (k) { points[k] = Number(t[k]); });
+  var total = 0;
+  canon.suitability.dimensions.forEach(function (d) { total += d.weight * (points[d.id] - 1) / 4; });
+  var score = Math.max(1, halfUp(total));
+  var band = bandOf(canon, score), fin = band, gates = [];
+  var checks = { G1: !!t.regulated, G2: !!t.frontier, G3: !!t.core_skill, G4: points.checkability <= 2, G5: points.safety === 1 };
+  canon.suitability.gates.forEach(function (g) {
+    if (checks[g.id]) { var low = capAt(fin, g.effect); if (low !== fin || g.id === "G1") gates.push(g.id); fin = low; }
+  });
+  var kept = 1;
+  canon.suitability.dispositions.forEach(function (d) { if (d.id === fin) kept = d.time_kept; });
+  var hours = Number(t.per_month) * 12 * Number(t.minutes) / 60;
+  return { task: t.task, score: score, band: band, final: fin, gates: gates, hours_year: hours, hours_back: hours * (1 - kept), ten_x: fin === "AUTOMATE" };
+}
+// SCORE-END
+if (typeof module !== "undefined") { module.exports = { scoreTask: scoreTask }; }
+</script>
+<script>
+(function () {
+  if (typeof document === "undefined") return;
+  var canon = JSON.parse(document.getElementById("canon").textContent);
+  var KEY = "bhil-accelerator-tasks", tasks = [];
+  var FIELDS = ["structure", "context", "checkability", "safety", "value"];
+  var $ = function (id) { return document.getElementById(id); };
+  var label = {}, meaning = {}, gatePlain = {};
+  canon.suitability.dispositions.forEach(function (d) { label[d.id] = d.label; meaning[d.id] = d.meaning; });
+  canon.suitability.gates.forEach(function (g) { gatePlain[g.id] = g.name + ": " + g.plain; });
+  $("canonline").textContent = "Rules: " + canon.meta.name + " canon " + canon.meta.ref + " v" + canon.meta.version + " (" + canon.meta.status + ")";
+
+  canon.suitability.dimensions.forEach(function (d) {
+    if (FIELDS.indexOf(d.id) < 0) return;
+    var sel = $(d.id);
+    [1, 2, 3, 4, 5].forEach(function (n) {
+      var o = document.createElement("option"); o.value = n; o.textContent = n + ". " + d.anchors[String(n)]; sel.appendChild(o);
+    });
+    sel.value = 3;
+  });
+  var legend = $("legend");
+  canon.suitability.dispositions.forEach(function (d) {
+    var p = document.createElement("p");
+    var tag = document.createElement("span"); tag.className = "tag " + d.id; tag.textContent = d.label;
+    p.appendChild(tag); p.appendChild(document.createTextNode(" Score " + d.min + " to " + d.max + ". " + d.meaning));
+    legend.appendChild(p);
+  });
+
+  function load() { try { tasks = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { tasks = []; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch (e) { /* storage unavailable, keep in memory */ } }
+  function cell(text, cls) { var td = document.createElement("td"); if (cls) td.className = cls; td.textContent = text; return td; }
+
+  function render() {
+    var body = $("rows"); body.textContent = "";
+    var scored = tasks.map(function (t, i) { var r = scoreTask(canon, t); r.index = i; return r; });
+    scored.sort(function (a, b) { return (ORDER.indexOf(b.final) - ORDER.indexOf(a.final)) || (b.score - a.score) || (b.hours_back - a.hours_back); });
+    if (!scored.length) { var tr0 = document.createElement("tr"); var td0 = cell("No tasks yet. Add your first one above."); td0.colSpan = 7; tr0.appendChild(td0); body.appendChild(tr0); }
+    var total = 0, back = 0, tenx = 0;
+    scored.forEach(function (r, n) {
+      total += r.hours_year; back += r.hours_back; if (r.ten_x) tenx++;
+      var tr = document.createElement("tr");
+      tr.appendChild(cell(String(n + 1)));
+      var name = cell(r.task);
+      if (r.gates.length) {
+        var det = document.createElement("details"); var sum = document.createElement("summary");
+        sum.textContent = "Why this was held back (" + r.gates.join(", ") + ")"; sum.className = "warn"; det.appendChild(sum);
+        r.gates.forEach(function (g) { var p = document.createElement("p"); p.textContent = gatePlain[g]; det.appendChild(p); });
+        name.appendChild(det);
+      }
+      tr.appendChild(name);
+      tr.appendChild(cell(String(r.score), "num"));
+      var what = document.createElement("td"); var tag = document.createElement("span");
+      tag.className = "tag " + r.final; tag.textContent = label[r.final]; tag.title = meaning[r.final]; what.appendChild(tag);
+      if (r.ten_x) { var x = document.createElement("div"); x.className = "tenx"; x.textContent = "10X candidate"; what.appendChild(x); }
+      tr.appendChild(what);
+      tr.appendChild(cell(r.hours_year.toFixed(0), "num"));
+      tr.appendChild(cell(r.hours_back.toFixed(0), "num"));
+      var act = document.createElement("td"); var del = document.createElement("button");
+      del.type = "button"; del.className = "ghost"; del.textContent = "Remove"; del.setAttribute("aria-label", "Remove " + r.task);
+      del.addEventListener("click", function () { tasks.splice(r.index, 1); save(); render(); });
+      act.appendChild(del); tr.appendChild(act); body.appendChild(tr);
+    });
+    var stats = $("stats"); stats.textContent = "";
+    [[String(tasks.length), "tasks listed"], [total.toFixed(0), "hours a year in these tasks"], [back.toFixed(0), "hours a year you might get back"], [String(tenx), "10X candidates"]].forEach(function (s) {
+      var d = document.createElement("div"); d.className = "stat"; var b = document.createElement("b"); b.textContent = s[0];
+      var sp = document.createElement("span"); sp.textContent = s[1]; d.appendChild(b); d.appendChild(sp); stats.appendChild(d);
+    });
+  }
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var t = { task: $("task").value.trim(), per_month: Number($("per_month").value), minutes: Number($("minutes").value),
+              regulated: $("regulated").checked, frontier: $("frontier").checked, core_skill: $("core_skill").checked };
+    FIELDS.forEach(function (k) { t[k] = Number($(k).value); });
+    if (!t.task || !(t.minutes > 0) || t.per_month < 0) return;
+    tasks.push(t); save(); render(); $("form").reset(); FIELDS.forEach(function (k) { $(k).value = 3; }); $("task").focus();
+  });
+  $("sample").addEventListener("click", function () {
+    tasks = [
+      { task: "Weekly client status report", per_month: 4.3, minutes: 55, structure: 5, context: 5, checkability: 5, safety: 4, value: 4 },
+      { task: "Meeting notes and action items", per_month: 13, minutes: 20, structure: 5, context: 5, checkability: 4, safety: 5, value: 3 },
+      { task: "Client email replies", per_month: 21.7, minutes: 38, structure: 2, context: 4, checkability: 3, safety: 2, value: 4 },
+      { task: "Invoice reconciliation", per_month: 1.1, minutes: 120, structure: 5, context: 4, checkability: 5, safety: 3, value: 2, regulated: true },
+      { task: "Team one-to-ones", per_month: 4.3, minutes: 30, structure: 1, context: 1, checkability: 1, safety: 2, value: 5 }
+    ];
+    save(); render();
+  });
+  $("clear").addEventListener("click", function () { tasks = []; save(); render(); });
+  $("export").addEventListener("click", function () {
+    var cols = ["task", "per_month", "minutes", "structure", "context", "checkability", "safety", "value", "regulated", "frontier", "core_skill", "evidence", "notes"];
+    var lines = [cols.join(",")];
+    tasks.forEach(function (t) {
+      lines.push(cols.map(function (c) {
+        var v = t[c];
+        if (c === "evidence") v = "STATED";
+        if (c === "notes") v = "From the Leverage Finder";
+        if (typeof v === "boolean" || v === undefined) v = v ? "yes" : "no";
+        v = String(v);
+        return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }).join(","));
+    });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv" }));
+    a.download = "my-tasks.csv"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  load(); render();
+})();
+</script>
+</body>
+</html>

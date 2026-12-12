@@ -1,0 +1,35 @@
+name: Rubric challenge
+description: A weight, band, gate or level produced a result you think is wrong
+labels: ["type:rubric", "status:triage"]
+body:
+  - type: textarea
+    id: case
+    attributes:
+      label: The case
+      description: The task or person, with the inputs you used. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What the rules produced
+      description: Paste the arithmetic line from accelerate.py score or place
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: dropdown
+    id: basis
+    attributes:
+      label: What does your view rest on?
+      options:
+        - Measured result after trying it
+        - Several similar cases
+        - One case
+        - Judgment
+    validations:
+      required: true

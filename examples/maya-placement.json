@@ -1,0 +1,11 @@
+{
+  "person": "Maya (synthetic example)",
+  "dimensions": {
+    "delegation": {"observed": 1, "stated": 3, "evidence": "STATED", "artifact": ""},
+    "description": {"observed": 2, "stated": 3, "evidence": "VERIFIED", "artifact": "Pasted prompt for the status report with role, context and format"},
+    "discernment": {"observed": 2, "stated": 2, "evidence": "VERIFIED", "artifact": "Corrected draft where a client name was wrong"},
+    "diligence": {"observed": 1, "stated": 2, "evidence": "STATED", "artifact": ""},
+    "systems": {"observed": 1, "stated": 2, "evidence": "VERIFIED", "artifact": "Same background paragraph pasted at the top of five chats"},
+    "automation": {"observed": 0, "stated": 1, "evidence": "CORROBORATED", "artifact": "No connectors or scheduled tasks in settings and none in the log"}
+  }
+}
