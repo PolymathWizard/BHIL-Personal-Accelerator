@@ -3,6 +3,8 @@
 
 # Evidence tags
 
+![Five tags say how much weight a claim can bear](assets/figures/png/SG07_evidence-tags.png)
+
 Every claim the Accelerator makes about a person's work carries one of five tags. The tags tell the reader how much weight a statement can bear, and they tell the person what to measure next.
 
 ## The five tiers

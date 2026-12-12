@@ -3,6 +3,8 @@
 
 # Second brain: the lightest setup that works
 
+![Twelve rungs of tooling. Stop at the first one that works.](assets/figures/png/SG09_tool-ladder.png)
+
 A second brain is a place outside your head where your working knowledge lives, arranged so it can be found and reused. With AI in the picture the useful question changes from "where do I file this?" to "what does my AI need to already know, so I never explain it twice?"
 
 ## Contents

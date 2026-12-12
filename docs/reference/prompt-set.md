@@ -3,6 +3,8 @@
 
 # The prompt set
 
+![Seven phases, eleven prompts, and four stops for a person](../assets/figures/png/SG01_method.png)
+
 Generated from `data/canon.json`. BHIL Personal Accelerator canon ACCEL-001 v0.1.0 (DRAFT).
 
 Seven phases, eleven prompts. COMPASS is the name of the method.

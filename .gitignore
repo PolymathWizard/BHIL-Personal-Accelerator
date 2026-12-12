@@ -6,3 +6,6 @@ engagements/*
 node_modules/
 out/
 .DS_Store
+docs/assets/figures/src/out/
+docs/assets/figures/src/package.json
+docs/assets/figures/src/package-lock.json

@@ -265,6 +265,10 @@ class RepoTests(unittest.TestCase):
         """Prevents a README or docs link that points at a file that was renamed."""
         self.assertEqual(validate.check_links(), [])
 
+    def test_figures_are_paired_catalogued_and_used(self):
+        """Prevents an orphan figure, or a figure shipped as PNG with no editable SVG source."""
+        self.assertEqual(validate.check_figures(), [])
+
     def test_dash_gate_catches_a_dash_in_json(self):
         """Prevents the dash rule being bypassed inside a JSON string, which a parsed-value check would miss."""
         with tempfile.TemporaryDirectory() as tmp:

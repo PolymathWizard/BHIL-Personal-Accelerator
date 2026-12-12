@@ -119,6 +119,8 @@ python3 accelerate.py place examples/maya-placement.json
 python3 accelerate.py check examples/maya-package.md --level intermediate
 ```
 
+![Ten tasks in, one 10X candidate out, two held back by gates](assets/figures/png/SG06_worked-example.png)
+
 The example is an invented person. Her finished package is on the [example package](example-package.md) page.
 
 ## How the tools are kept honest

@@ -3,6 +3,10 @@
 
 # Scoring rubric
 
+![Seven questions score a task, and two of them are measured](../assets/figures/png/SG02_scoring-rubric.png)
+
+![Four bands, and five gates that can only lower a result](../assets/figures/png/SG03_bands-and-gates.png)
+
 Generated from `data/canon.json`. BHIL Personal Accelerator canon ACCEL-001 v0.1.0 (DRAFT).
 
 ## How a task is scored

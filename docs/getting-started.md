@@ -2,6 +2,8 @@
 
 Four ways to run the Personal Accelerator. They use the same rules and give comparable results. Pick the one that matches the tools you already have.
 
+![Four ways in, from one prompt to the full skill](assets/figures/png/SG11_ways-in.png)
+
 | Path | You need | You get | Time |
 | --- | --- | --- | --- |
 | 1. One prompt | Any chat assistant | Top three opportunities | 15 min |
@@ -111,3 +113,5 @@ One new thing at a time. Add a second only after the first has been used five ti
 | `python3` is not found | Install Python from python.org, or use path 1 or 2. |
 | The chat tool reports nothing found | Export formats change. The tool says INCONCLUSIVE instead of guessing. Use a time log. |
 | The ranking looks wrong | Check the inputs for that row first. If the inputs are right and the result still looks wrong, open a rubric challenge issue. |
+
+Still stuck? The [support](support.md) page says where each kind of problem goes and what to bring.

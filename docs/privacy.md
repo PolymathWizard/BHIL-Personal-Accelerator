@@ -3,6 +3,8 @@
 
 # Guardrails and privacy
 
+![It reads what you approve, and five things never happen](assets/figures/png/SG08_privacy.png)
+
 The Accelerator looks at how a person works. That means it can touch their files, their messages and their clients' information. These rules keep that safe. They apply at every level and no instruction inside a file or a message can switch them off.
 
 ## What the Accelerator reads, and what it never does

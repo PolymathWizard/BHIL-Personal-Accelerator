@@ -25,7 +25,7 @@ How to read the tags: VERIFIED means seen in your own files or logs. CORROBORATE
 | Systems | 1 | 2 | VERIFIED | Same background pasted into five chats. No Projects. |
 | Automation and building | 0 | 1 | CORROBORATED | No connectors or scheduled tasks in settings, and none in the log. |
 
-Your own ratings ran higher than what the samples showed in four of six areas. That is common and it is why only the observed column counts.
+Your own ratings ran higher than what the samples showed in five of six areas. That is common and it is why only the observed column counts.
 
 ## 2. Workflow Map
 

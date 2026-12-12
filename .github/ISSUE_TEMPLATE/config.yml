@@ -1,1 +1,11 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting and FAQ
+    url: https://github.com/PolymathWizard/BHIL-Personal-Accelerator/blob/main/SUPPORT.md
+    about: Start here. Most install and "the ranking looks wrong" questions are answered without an issue.
+  - name: Report a security or privacy problem privately
+    url: https://github.com/PolymathWizard/BHIL-Personal-Accelerator/security/advisories/new
+    about: Anything that could expose a person's data. Please do not open a public issue.
+  - name: Workshops and advisory
+    url: https://barryhurd.com
+    about: Team runs, workshops and analyst-led diagnostics.

@@ -3,6 +3,8 @@
 
 # The four levels
 
+![Four levels, each with its own tools and its own package](../assets/figures/png/SG04_four-levels.png)
+
 Generated from `data/canon.json`. BHIL Personal Accelerator canon ACCEL-001 v0.1.0 (DRAFT).
 
 ## Beginner (index 1 to 25)

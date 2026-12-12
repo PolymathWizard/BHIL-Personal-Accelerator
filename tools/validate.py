@@ -185,10 +185,40 @@ def check_links():
     return v
 
 
+def check_figures():
+    """Every support graphic exists as PNG and SVG, is catalogued, and is used somewhere."""
+    v = []
+    base = os.path.join(ROOT, "docs", "assets", "figures")
+    pngs = sorted(f[:-4] for f in os.listdir(os.path.join(base, "png")) if f.endswith(".png"))
+    svgs = sorted(f[:-4] for f in os.listdir(os.path.join(base, "svg")) if f.endswith(".svg"))
+    if pngs != svgs:
+        v.append("figure PNG and SVG sets differ")
+    ids = [s.split("_")[0] for s in pngs]
+    if ids != [f"SG{n:02d}" for n in range(1, len(ids) + 1)]:
+        v.append("figures must be numbered SG01 upward with no gaps")
+    with open(os.path.join(ROOT, "docs", "figures.md"), encoding="utf-8") as fh:
+        catalogue = fh.read()
+    used = ""
+    for rel in ("README.md", "SUPPORT.md", "examples/README.md"):
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+            used += fh.read()
+    for folder, _dirs, files in os.walk(os.path.join(ROOT, "docs")):
+        for name in files:
+            if name.endswith(".md") and name != "figures.md":
+                with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                    used += fh.read()
+    for stem in pngs:
+        if f"`{stem}`" not in catalogue:
+            v.append(f"{stem} is not listed in docs/figures.md")
+        if f"{stem}.png" not in used:
+            v.append(f"{stem} is not used on any page")
+    return v
+
+
 def main():
     c = load_canon()
     groups = [("canon", check_canon(c)), ("skill", check_skill(c)),
-              ("prompts", check_prompts(c)), ("links", check_links())]
+              ("prompts", check_prompts(c)), ("links", check_links()), ("figures", check_figures())]
     count = 0
     for label, violations in groups:
         for item in violations:

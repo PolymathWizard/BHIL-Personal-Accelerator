@@ -4,19 +4,21 @@
 
 Find where AI pays in your own work, and build what compounds. A Claude skill, an eleven-prompt set and a handful of small analysis tools that look at what you actually do, score every recurring task from 1 to 100, and hand you a plan sized to your level: beginner, intermediate, advanced or expert.
 
-![Seven phases from Calibrate to Sustain, and four levels from Beginner to Expert](docs/assets/compass-overview.svg)
+![Seven phases, eleven prompts, and four stops for a person](docs/assets/figures/png/SG01_method.png)
 
 Barry Hurd Intelligence Lab · *Human-Directed. AI-Enabled. Commercially Tested.*
 
-## What it does
+**Jump to:** [Start here](#start-here) · [What you get](#what-you-get) · [The four levels](#the-four-levels) · [How a task is scored](#how-a-task-is-scored) · [A worked example](#a-worked-example) · [Tools](#quick-start-with-the-tools) · [Install the skill](#install-the-skill) · [Privacy](#what-it-reads-and-what-it-never-does) · [Getting help](#getting-help)
+
+## Why this exists
 
 Most advice on using AI starts with the tool. This starts with your week. It builds a list of the things you do again and again, scores each one on rules that are fixed before any data comes in, and tells you three things: where to start, what to leave alone, and what to do tomorrow morning.
-
-You get an implementation package with ten sections: your level, a map of your workflows, a ranked opportunity list with the arithmetic shown, starter prompts written from your own examples, Project and instruction templates, a second-brain setup, an automation backlog, a privacy checklist, metrics, and a 30, 60 and 90-day plan. See [a complete worked example](examples/maya-package.md).
 
 **About "10X".** A 10X candidate is a single task that scores high enough to hand over with a review step: frequent, templated, easy to check, low risk. Most people have one to three. Nobody's whole job is one. Every time estimate in a package is labelled as an estimate until you have measured it.
 
 ## Start here
+
+![Four ways in, from one prompt to the full skill](docs/assets/figures/png/SG11_ways-in.png)
 
 | You are | Do this first | Time |
 | --- | --- | --- |
@@ -26,24 +28,47 @@ You get an implementation package with ten sections: your level, a map of your w
 | Comfortable in a terminal | `python3 accelerate.py place --interview`, then [the analysis tools](docs/analysis-tools.md) | 20 min |
 | Building for a team or clients | Read [the method](docs/method.md) and [status and evidence](docs/status-and-evidence.md) | 20 min |
 
+## What you get
+
+One document, ten sections. Every section appears at every level, shorter at lower levels, so the package grows with you. See [a complete worked example](examples/maya-package.md).
+
+![One package, ten sections, sized to the level](docs/assets/figures/png/SG10_package.png)
+
 ## The four levels
 
-Your level is worked out from samples of your work, not from how confident you feel. Each level gets a different package and a different set of tools.
+Your level is worked out from samples of your work, not from how confident you feel. Each level gets different tools and a different amount of plan.
 
-| Level | You are here if | Tools assumed | Your package centres on |
-| --- | --- | --- | --- |
-| Beginner | You use chat now and then. Nothing reusable yet. | Any chat assistant | Three opportunities, ten prompts from your own tasks, a checking habit |
-| Intermediate | You use AI weekly and re-explain your work often | Projects, custom instructions, memory | Ten opportunities, two or three Projects, a simple knowledge structure |
-| Advanced | Projects in active use, an app or two connected | Skills, connectors, scheduled tasks | Drafted skills, one scheduled draft, a context file |
-| Expert | You build skills, agents or automations | Claude Code, subagents, hooks, plugins, evals | Portfolio cleanup, independent review, enforced guardrails, a compounding loop |
+![Four levels, each with its own tools and its own package](docs/assets/figures/png/SG04_four-levels.png)
+
+Your own rating is recorded and shown beside what the samples showed. It is never added in. When fewer than four of the six areas rest on something that was actually seen, the package is built one level lower.
+
+![The level comes from the work. Self-rating never counts.](docs/assets/figures/png/SG05_placement.png)
 
 Full detail: [the four levels](docs/reference/levels.md).
+
+## How a task is scored
+
+Seven questions, 1 to 5 points each, weighted to a score out of 100. Two are worked out from numbers you can log.
+
+![Seven questions score a task, and two of them are measured](docs/assets/figures/png/SG02_scoring-rubric.png)
+
+The score picks a band. Then five gates can lower the result. None can raise it.
+
+![Four bands, and five gates that can only lower a result](docs/assets/figures/png/SG03_bands-and-gates.png)
+
+Full rules, with every anchor: [scoring rubric](docs/reference/rubric.md).
+
+## A worked example
+
+An invented operations manager, four weeks of time log, ten tasks. The tools in this repository produced every number.
+
+![Ten tasks in, one 10X candidate out, two held back by gates](docs/assets/figures/png/SG06_worked-example.png)
+
+Three things to notice. The biggest block of time (client email, 165 hours a year) is not the best opportunity, because replies vary and go straight to clients. A task that scores 68 is kept human because it uses client billing data. And only one task in ten is a 10X candidate. Files: [`examples/`](examples/README.md).
 
 ## The method: COMPASS
 
 Seven phases, eleven prompts. Rules are locked first. People approve at four points.
-
-`CALIBRATE → OBSERVE → MAP → PRIORITIZE → ARCHITECT → SHIP → SUSTAIN`
 
 | Phase | Prompts | Answers |
 | --- | --- | --- |
@@ -55,21 +80,15 @@ Seven phases, eleven prompts. Rules are locked first. People approve at four poi
 | Ship | P09 Package Generation, P10 Roadmap and Metrics | What do you do in the next 30, 60 and 90 days? |
 | Sustain | P11 Re-Audit and Compound | What changed, what gets retired, what did we learn? |
 
-## How a task is scored
+Every recommendation names the smallest tool that does the job.
 
-Seven things, 1 to 5 points each, weighted to a score out of 100. Two of them are worked out from numbers you can measure.
+![Twelve rungs of tooling. Stop at the first one that works.](docs/assets/figures/png/SG09_tool-ladder.png)
 
-| Dimension | Weight | The question |
-| --- | --- | --- |
-| Frequency | 15 | How many times a month? |
-| Time per occurrence | 15 | How many minutes each time? |
-| Structure | 15 | How alike is it each time? |
-| Context available | 10 | Could an AI read what it needs? |
-| Checkability | 15 | Would you spot a mistake cheaply? |
-| Safety and reversibility | 15 | What happens if a wrong one goes out? |
-| Value | 15 | Who would notice if it were twice as good? |
+And every month the plan is checked against what actually happened.
 
-80 to 100 means Automate. 60 to 79 means Build a reusable tool. 40 to 59 means Assist. Below 40 means Keep human. Five gates can lower a result and never raise one: regulated data, frontier risk, core skill, unverifiable output, irreversible action. Full rules: [scoring rubric](docs/reference/rubric.md).
+![Every thirty days: compare, retire, and compound one lesson](docs/assets/figures/png/SG12_re-audit-loop.png)
+
+More: [the method](docs/method.md), [quick wins](docs/quick-wins.md), [second brain](docs/second-brain.md), [the prompts](prompts/README.md).
 
 ## Quick start with the tools
 
@@ -85,6 +104,8 @@ python3 accelerate.py timelog examples/maya-week-log.csv --out my-tasks.csv
 python3 accelerate.py score examples/maya-tasks.csv  # ranked opportunities with the arithmetic
 python3 accelerate.py check examples/maya-package.md --level intermediate
 ```
+
+Each command is described in [analysis tools](docs/analysis-tools.md).
 
 ## Install the skill
 
@@ -105,15 +126,19 @@ Menu names and plan limits change. If a step does not match what you see, check 
 
 ## What it reads, and what it never does
 
-| With your yes | Never |
-| --- | --- |
-| What you type and paste | Reads a source you did not approve |
-| A time log you kept | Opens file contents when names and dates answer the question |
-| File names and dates in a folder you name | Prints more than seven words of anything from a chat export |
-| Chat export titles | Sends, publishes, schedules or deletes without your approval |
-| Connected apps, at Advanced and above, metadata first | Copies passwords, keys or regulated data into any output |
+![It reads what you approve, and five things never happen](docs/assets/figures/png/SG08_privacy.png)
 
-The analysis scripts are short and readable. Read them before you run them. More: [privacy and guardrails](docs/privacy.md).
+Every claim the Accelerator makes about your work carries a tag that says what it rests on.
+
+![Five tags say how much weight a claim can bear](docs/assets/figures/png/SG07_evidence-tags.png)
+
+More: [privacy and guardrails](docs/privacy.md), [evidence tiers](docs/evidence-tiers.md), [SECURITY.md](SECURITY.md).
+
+## Getting help
+
+![Five kinds of problem, and where each one goes](docs/assets/figures/png/SG13_support-routing.png)
+
+Start with the [troubleshooting table](docs/getting-started.md#if-something-does-not-work) and the [FAQ](docs/faq.md). Then see [SUPPORT.md](SUPPORT.md) for which issue form to use and what to bring.
 
 ## Repository map
 
@@ -126,10 +151,11 @@ skills/personal-accelerator/       the Claude skill
   scripts/                         score, placement, timelog, folders, chats, check_package
 prompts/                           P01 to P11 for any chat assistant, plus four prompt libraries
 docs/                              guide pages, reference pages, ADRs, the Leverage Finder
+docs/assets/figures/               thirteen support graphics as PNG and SVG, and their generator
 examples/                          a complete synthetic worked example
 evals/                             test scenarios for the skill
 tools/build.py                     generate derived files; --check is the drift gate
-tools/validate.py                  design invariants for canon, skill, prompts and links
+tools/validate.py                  design invariants for canon, skill, prompts, links and figures
 tools/selftest.py                  regression tests that name their bugs
 tools/dash_gate.py                 no em or en dashes, checked on raw bytes
 tools/package_skill.py             deterministic skill archive in dist/
@@ -138,7 +164,7 @@ accelerate.py                      one front door for the analysis tools
 
 ## One source of truth
 
-`data/canon.json` holds every weight, band, gate and level. `tools/build.py` generates the skill's copy of the canon, the reference pages, the browser tool's rules and the worked example outputs from it. The drift gate fails CI if a generated file is edited by hand, and a test runs the browser tool's scoring against the Python scoring so the two cannot disagree.
+`data/canon.json` holds every weight, band, gate and level. `tools/build.py` generates the skill's copy of the canon, the reference pages, the browser tool's rules and the worked example outputs from it. The drift gate fails CI if a generated file is edited by hand, and a test runs the browser tool's scoring against the Python scoring so the two cannot disagree. Ten of the thirteen figures read the same file. See [figures](docs/figures.md).
 
 ```bash
 python3 tools/validate.py && python3 tools/selftest.py && python3 tools/build.py --check
@@ -150,7 +176,7 @@ Version 0.1.0 is a draft. The tools are tested. The rubric weights are reasoned 
 
 ## Contributing and licensing
 
-Corrections and rubric challenges are welcome through the issue forms. See [CONTRIBUTING.md](CONTRIBUTING.md). Code is MIT ([LICENSE](LICENSE)). Written content, prompts and the skill text are CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Sources and third-party names are credited in [NOTICE.md](NOTICE.md).
+Corrections and rubric challenges are welcome through the issue forms. See [CONTRIBUTING.md](CONTRIBUTING.md). Code is MIT ([LICENSE](LICENSE)). Written content, prompts, figures and the skill text are CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Sources and third-party names are credited in [NOTICE.md](NOTICE.md).
 
 ---
 

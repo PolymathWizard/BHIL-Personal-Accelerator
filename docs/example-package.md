@@ -3,6 +3,8 @@
 
 # AI Implementation Package: Maya (synthetic example)
 
+![Ten tasks in, one 10X candidate out, two held back by gates](assets/figures/png/SG06_worked-example.png)
+
 Prepared 2026-11-02 with the BHIL Personal Accelerator. Rules: BHIL Personal Accelerator canon ACCEL-001 v0.1.0 (DRAFT).
 
 Maya is an invented person: an operations manager at a twelve-person design studio. Her log, her tasks and her answers were written for this example. The numbers below were produced by the tools in this repository from the files in `examples/`.
@@ -28,7 +30,7 @@ How to read the tags: VERIFIED means seen in your own files or logs. CORROBORATE
 | Systems | 1 | 2 | VERIFIED | Same background pasted into five chats. No Projects. |
 | Automation and building | 0 | 1 | CORROBORATED | No connectors or scheduled tasks in settings, and none in the log. |
 
-Your own ratings ran higher than what the samples showed in four of six areas. That is common and it is why only the observed column counts.
+Your own ratings ran higher than what the samples showed in five of six areas. That is common and it is why only the observed column counts.
 
 ## 2. Workflow Map
 

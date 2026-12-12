@@ -42,6 +42,33 @@ COPIES = [
 ]
 
 
+# Figures placed under the first heading of derived docs pages: page -> [(file stem, alt text)].
+FIGURES = {
+    "docs/privacy.md": [("SG08_privacy", "It reads what you approve, and five things never happen")],
+    "docs/evidence-tiers.md": [("SG07_evidence-tags", "Five tags say how much weight a claim can bear")],
+    "docs/second-brain.md": [("SG09_tool-ladder", "Twelve rungs of tooling. Stop at the first one that works.")],
+    "docs/example-package.md": [("SG06_worked-example", "Ten tasks in, one 10X candidate out, two held back by gates")],
+    "docs/reference/rubric.md": [("SG02_scoring-rubric", "Seven questions score a task, and two of them are measured"),
+                                 ("SG03_bands-and-gates", "Four bands, and five gates that can only lower a result")],
+    "docs/reference/levels.md": [("SG04_four-levels", "Four levels, each with its own tools and its own package")],
+    "docs/reference/prompt-set.md": [("SG01_method", "Seven phases, eleven prompts, and four stops for a person")],
+}
+
+
+def with_figures(rel, text):
+    """Insert the page's figures after its first level-one heading."""
+    figs = FIGURES.get(rel)
+    if not figs:
+        return text
+    up = "../" * (rel.count("/") - 1)
+    block = "\n".join(f"![{alt}]({up}assets/figures/png/{stem}.png)\n" for stem, alt in figs)
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if line.startswith("# "):
+            return "\n".join(lines[:i + 1] + ["", block.rstrip("\n")] + lines[i + 1:])
+    return text
+
+
 def read(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
         return fh.read()
@@ -196,6 +223,7 @@ def derived():
     for src, dst in COPIES:
         out[dst] = BANNER + f"<!-- Source: {src} -->\n\n" + read(src)
     out.update(prompt_copies())
+    out = {rel: with_figures(rel, text) for rel, text in out.items()}
     # The skill's copy of the canon must exist before the example outputs are rendered from it.
     out.update(example_outputs(c))
     return out

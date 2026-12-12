@@ -2,7 +2,7 @@
 
 COMPASS is the process behind the Personal Accelerator. Seven phases, eleven prompts, four points where a person approves before anything continues. The skill, the prompt set and the tools all follow it.
 
-`CALIBRATE → OBSERVE → MAP → PRIORITIZE → ARCHITECT → SHIP → SUSTAIN`
+![Seven phases, eleven prompts, and four stops for a person](assets/figures/png/SG01_method.png)
 
 ## Design principles
 
@@ -40,6 +40,8 @@ Three prompts before any analysis. P01 exists because scoring rules chosen after
 
 Placement uses a confidence rule. When fewer than four of the six dimensions rest on something that was actually seen, confidence is Low and the package is built one level lower. Building low costs little. Building high hands someone tools they will not maintain.
 
+![The level comes from the work. Self-rating never counts.](assets/figures/png/SG05_placement.png)
+
 ### Observe
 
 P04 builds the inventory. Sources are used in order of evidence strength: a time log first, then file names and dates, calendar recurrences, chat titles, and last the person's description of a typical week. Three [analysis tools](analysis-tools.md) do the counting. Each row is tagged by its weakest number, so a counted frequency with a guessed duration is STATED.
@@ -52,6 +54,8 @@ P05 breaks the largest workflows into steps and labels each one: Gather, Transfo
 
 P06 scores each task on seven dimensions. Frequency and time are derived from measured numbers. The person judges five things from 1 to 5: structure, context, checkability, safety and value. Then five gates apply. See the [scoring rubric](reference/rubric.md).
 
+![Four bands, and five gates that can only lower a result](assets/figures/png/SG03_bands-and-gates.png)
+
 Before the ranking is shown, a red-team pass tries to knock down the top five. At the Expert level a separate agent does this without having seen the scoring conversation.
 
 The ranking is not the order of work. The recommended starting point is the highest-scoring task that is also well evidenced, low risk and possible with tools the person already has.
@@ -62,15 +66,21 @@ P07 recommends a knowledge setup for the level and nothing heavier: an About not
 
 P08 walks a twelve-rung ladder of tools from a well-written request up to automated tests, and stops at the first rung that solves the problem. A rung above the person's level is recorded as a reason to level up, not recommended now.
 
+![Twelve rungs of tooling. Stop at the first one that works.](assets/figures/png/SG09_tool-ladder.png)
+
 ### Ship
 
 P09 fills a ten-section template. Every section appears at every level, shorter at lower levels, so the document grows with the person. Each starter prompt is tried once on a real sample before it goes in. A checker confirms the sections, the tags, the opportunity cap for the level and the re-audit date.
+
+![One package, ten sections, sized to the level](assets/figures/png/SG10_package.png)
 
 P10 turns the package into dated actions. The first action takes under 30 minutes and the first week under an hour of setup.
 
 ### Sustain
 
 P11 runs after 30 days. It compares measured numbers with the baseline, replaces estimates with measurements, retires anything used fewer than three times, and turns exactly one lesson into a lasting change. The level is re-placed every 90 days.
+
+![Every thirty days: compare, retire, and compound one lesson](assets/figures/png/SG12_re-audit-loop.png)
 
 ## The four approval points
 

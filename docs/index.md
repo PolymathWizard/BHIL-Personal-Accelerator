@@ -4,7 +4,7 @@
 
 Find where AI pays in your own work, and build what compounds.
 
-![Seven phases from Calibrate to Sustain, and four levels from Beginner to Expert](assets/compass-overview.svg)
+![Seven phases, eleven prompts, and four stops for a person](assets/figures/png/SG01_method.png)
 
 The Personal Accelerator looks at what you actually do in a week, scores every recurring task from 1 to 100 on rules that are fixed in advance, and gives you a plan sized to your level. It comes as a Claude skill, as eleven prompts that run in any chat assistant, and as small tools you can run on your own computer.
 
@@ -33,6 +33,8 @@ One document, ten sections, written for your level:
 9. **Metrics.** A baseline, so next month's check-in is honest.
 10. **Roadmap and Re-Audit Date.** Tomorrow, then 30, 60 and 90 days.
 
+![One package, ten sections, sized to the level](assets/figures/png/SG10_package.png)
+
 See [a complete example](example-package.md) for an invented operations manager.
 
 ## Five positions this project takes
@@ -59,5 +61,7 @@ A 10X candidate is a single task that is still marked Automate after every gate:
 | [Reference](reference/rubric.md) | The rubric, the levels and the prompt set, generated from the canon |
 | [Privacy and guardrails](privacy.md) | What is read, what never happens, and the data classes |
 | [Status and evidence](status-and-evidence.md) | What is tested, what is not, and what each claim rests on |
+| [Figures](figures.md) | Thirteen support graphics, where each is used and how to regenerate them |
+| [Support](support.md) | Where to take a problem, and what to bring |
 
 Barry Hurd Intelligence Lab. *Human-Directed. AI-Enabled. Commercially Tested.*

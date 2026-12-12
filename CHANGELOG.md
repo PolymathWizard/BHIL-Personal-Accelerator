@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Thirteen support graphics (SG01 to SG13) as PNG and SVG in `docs/assets/figures/`, in the BHIL Brand Guidelines v1.0 register, ten of them drawn from the canon or the worked example
+- README rebuilt around the figures, with a jump list and a Getting help section
+- `SUPPORT.md`, a Support page and a Figures page in the documentation, issue-form contact links and a label taxonomy
+- Derived documentation pages now carry their figure, placed by `tools/build.py`
+- Validator checks that every figure has an SVG pair, is catalogued and is used; one new regression test (36 in total)
+- Removed the earlier single overview diagram
+
 ## 0.1.0 (2026-12-11) DRAFT
 
 First release. REF ACCEL-001.
