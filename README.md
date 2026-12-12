@@ -4,7 +4,9 @@
 
 Find where AI pays in your own work, and build what compounds. A Claude skill, an eleven-prompt set and a handful of small analysis tools that look at what you actually do, score every recurring task from 1 to 100, and hand you a plan sized to your level: beginner, intermediate, advanced or expert.
 
-![Seven phases, eleven prompts, and four stops for a person](docs/assets/figures/png/SG01_method.png)
+![Animated overview: a week of work becomes a list, the rules are locked, ten tasks are scored, gates hold two back, a level is placed, and the package and the 30-day loop are laid out](docs/assets/promo/personal-accelerator-promo.gif)
+
+*A 35-second cut of the promo film. Every task and score on screen belongs to an invented example person. [Watch the full film (2:15, with sound)](docs/assets/promo/BHIL_Personal_Accelerator_Promo.mp4).*
 
 Barry Hurd Intelligence Lab · *Human-Directed. AI-Enabled. Commercially Tested.*
 
@@ -69,6 +71,8 @@ Three things to notice. The biggest block of time (client email, 165 hours a yea
 ## The method: COMPASS
 
 Seven phases, eleven prompts. Rules are locked first. People approve at four points.
+
+![Seven phases, eleven prompts, and four stops for a person](docs/assets/figures/png/SG01_method.png)
 
 | Phase | Prompts | Answers |
 | --- | --- | --- |
@@ -152,6 +156,7 @@ skills/personal-accelerator/       the Claude skill
 prompts/                           P01 to P11 for any chat assistant, plus four prompt libraries
 docs/                              guide pages, reference pages, ADRs, the Leverage Finder
 docs/assets/figures/               thirteen support graphics as PNG and SVG, and their generator
+docs/assets/promo/                 the promo film: full cut, short cut and the README GIF
 examples/                          a complete synthetic worked example
 evals/                             test scenarios for the skill
 tools/build.py                     generate derived files; --check is the drift gate

@@ -22,7 +22,7 @@ Thirteen support graphics explain the Personal Accelerator: the method, the scor
 
 | Figure | README | Documentation pages |
 | --- | --- | --- |
-| SG01 | Hero | Home, The method, The prompt set |
+| SG01 | The method | Home, The method, The prompt set |
 | SG02 | How a task is scored | Scoring rubric |
 | SG03 | How a task is scored | The method, Scoring rubric |
 | SG04 | The four levels | The four levels |
@@ -37,6 +37,16 @@ Thirteen support graphics explain the Personal Accelerator: the method, the scor
 | SG13 | Getting help | Support, and `SUPPORT.md` |
 
 The validator fails if a figure has no SVG pair, is missing from the table above, or is not used on any page.
+
+## The promo film
+
+| File | What it is |
+| --- | --- |
+| `docs/assets/promo/personal-accelerator-promo.gif` | A 35-second silent cut, 1280 by 720 at 10 frames a second. It plays at the top of the README and the home page. |
+| `docs/assets/promo/BHIL_Personal_Accelerator_Promo_Short.mp4` | The same 35-second cut at 1920 by 1080 with the score. |
+| `docs/assets/promo/BHIL_Personal_Accelerator_Promo.mp4` | The full film: 2 minutes 15 seconds, 1920 by 1080, with the score. No voiceover. |
+
+The film follows the same register as the figures, with navy and paper scenes alternating. Every task, score and level on screen comes from the synthetic worked example, and a strip on every scene says so. It shows the design of the method. It is not a recording of the skill running. The film is built outside this repository, so after a rules change that moves the worked example it has to be rendered again by hand.
 
 ## Files
 

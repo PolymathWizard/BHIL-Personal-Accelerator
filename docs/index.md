@@ -4,6 +4,10 @@
 
 Find where AI pays in your own work, and build what compounds.
 
+![Animated overview: a week of work becomes a list, the rules are locked, ten tasks are scored, gates hold two back, a level is placed, and the package and the 30-day loop are laid out](assets/promo/personal-accelerator-promo.gif)
+
+*A 35-second cut of the promo film. Every task and score on screen belongs to an invented example person. [Watch the full film (2:15, with sound)](assets/promo/BHIL_Personal_Accelerator_Promo.mp4).*
+
 ![Seven phases, eleven prompts, and four stops for a person](assets/figures/png/SG01_method.png)
 
 The Personal Accelerator looks at what you actually do in a week, scores every recurring task from 1 to 100 on rules that are fixed in advance, and gives you a plan sized to your level. It comes as a Claude skill, as eleven prompts that run in any chat assistant, and as small tools you can run on your own computer.

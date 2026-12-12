@@ -13,7 +13,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BAD = {b"\xe2\x80\x94": "em dash", b"\xe2\x80\x93": "en dash"}
 SKIP_DIRS = {".git", "site", "__pycache__", "node_modules"}
-SKIP_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".docx", ".woff2", ".zip", ".skill", ".ico"}
+SKIP_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".docx", ".woff2", ".zip", ".skill", ".ico", ".mp4", ".webm"}
 
 
 def scan(root=ROOT):

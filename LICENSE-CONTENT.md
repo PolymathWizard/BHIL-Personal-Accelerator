@@ -5,7 +5,7 @@ This repository is dual licensed.
 | What | License | File |
 | --- | --- | --- |
 | Code and configuration: `tools/`, `accelerate.py`, `skills/personal-accelerator/scripts/`, `.github/`, `.claude-plugin/`, `mkdocs.yml`, the script in `docs/tools/leverage-finder.html`, the figure generator in `docs/assets/figures/src/` | MIT | `LICENSE` |
-| Content: `README.md`, `docs/`, `prompts/`, `examples/`, `evals/`, `data/canon.json`, the figures in `docs/assets/figures/`, and the skill's `SKILL.md`, `references/` and `assets/` | Creative Commons Attribution 4.0 International (CC BY 4.0) | this file |
+| Content: `README.md`, `docs/`, `prompts/`, `examples/`, `evals/`, `data/canon.json`, the figures in `docs/assets/figures/`, the promo film in `docs/assets/promo/`, and the skill's `SKILL.md`, `references/` and `assets/` | Creative Commons Attribution 4.0 International (CC BY 4.0) | this file |
 
 ## CC BY 4.0 in short
 

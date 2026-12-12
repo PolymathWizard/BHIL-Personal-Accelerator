@@ -8,6 +8,7 @@
 - Derived documentation pages now carry their figure, placed by `tools/build.py`
 - Validator checks that every figure has an SVG pair, is catalogued and is used; one new regression test
 - Removed the earlier single overview diagram
+- Promo film in `docs/assets/promo/`: the full 2:15 cut, a 35-second short cut, and a GIF that opens the README and the documentation home page
 - Package gate now compares archive contents instead of compressed bytes, which differ between zlib versions and failed the first CI run (37 tests in total)
 
 ## 0.1.0 (2026-12-11) DRAFT
