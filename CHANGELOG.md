@@ -6,8 +6,9 @@
 - README rebuilt around the figures, with a jump list and a Getting help section
 - `SUPPORT.md`, a Support page and a Figures page in the documentation, issue-form contact links and a label taxonomy
 - Derived documentation pages now carry their figure, placed by `tools/build.py`
-- Validator checks that every figure has an SVG pair, is catalogued and is used; one new regression test (36 in total)
+- Validator checks that every figure has an SVG pair, is catalogued and is used; one new regression test
 - Removed the earlier single overview diagram
+- Package gate now compares archive contents instead of compressed bytes, which differ between zlib versions and failed the first CI run (37 tests in total)
 
 ## 0.1.0 (2026-12-11) DRAFT
 

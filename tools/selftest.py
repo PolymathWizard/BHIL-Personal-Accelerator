@@ -265,6 +265,20 @@ class RepoTests(unittest.TestCase):
         """Prevents a README or docs link that points at a file that was renamed."""
         self.assertEqual(validate.check_links(), [])
 
+    def test_package_gate_compares_contents_not_compressed_bytes(self):
+        """Prevents the gate failing in CI because another zlib version compresses the same files to different bytes."""
+        import io
+        import zipfile
+        data, _ = package_skill.build_bytes()
+        files = package_skill.contents(data)
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as zf:
+            for name in sorted(files):
+                zf.writestr(name, files[name])
+        self.assertNotEqual(buf.getvalue(), data)
+        self.assertEqual(package_skill.contents(buf.getvalue()), files)
+        self.assertIsNone(package_skill.contents(b"not a zip"))
+
     def test_figures_are_paired_catalogued_and_used(self):
         """Prevents an orphan figure, or a figure shipped as PNG with no editable SVG source."""
         self.assertEqual(validate.check_figures(), [])
@@ -279,6 +293,7 @@ class RepoTests(unittest.TestCase):
 
     def test_skill_archive_is_deterministic_and_rooted(self):
         """Prevents an upload failure from zipping the files without their folder, and CI noise from changing bytes."""
+        self.assertEqual(package_skill.main(["--check"]), 0)
         a, count = package_skill.build_bytes()
         b, _ = package_skill.build_bytes()
         self.assertEqual(a, b)

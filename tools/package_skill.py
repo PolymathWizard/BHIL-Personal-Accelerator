@@ -4,9 +4,10 @@
     python3 tools/package_skill.py           write dist/personal-accelerator.zip and .skill
     python3 tools/package_skill.py --check   fail if the packaged files are out of date
 
-The archive is deterministic (sorted entries, fixed timestamps), so the same
-skill folder always produces the same bytes and CI can tell when someone
-forgot to repackage. The folder sits at the top level of the archive, which is
+The archive is built with sorted entries and fixed timestamps. The check
+compares what is inside the archive (file names and file bytes) with the skill
+folder, not the compressed bytes, because the same input compresses to
+different bytes under different zlib versions. The folder sits at the top level of the archive, which is
 the layout the upload screen expects. Stdlib only.
 """
 import io
@@ -41,16 +42,26 @@ def build_bytes():
     return buf.getvalue(), len(entries)
 
 
+def contents(data):
+    """Map of entry name to uncompressed bytes, or None when the data is not a readable archive."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as zf:
+            return {name: zf.read(name) for name in zf.namelist()}
+    except zipfile.BadZipFile:
+        return None
+
+
 def main(argv=None):
     check = "--check" in (argv or sys.argv[1:])
     data, count = build_bytes()
+    wanted = contents(data)
     stale = []
     for target in TARGETS:
         current = None
         if os.path.exists(target):
             with open(target, "rb") as fh:
                 current = fh.read()
-        if current == data:
+        if current is not None and contents(current) == wanted:
             continue
         if check:
             stale.append(os.path.relpath(target, ROOT))
