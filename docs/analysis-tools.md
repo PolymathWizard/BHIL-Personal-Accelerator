@@ -1,6 +1,6 @@
 # Analysis tools
 
-Six small commands that look at your own material and print a report. They share three properties:
+Seven small commands. Six look at your own material and print a report. One looks up what to study next. They share three properties:
 
 - **Standard library Python only.** Nothing to install beyond Python 3.9 or later.
 - **No network.** Nothing you run here sends data anywhere.
@@ -23,6 +23,7 @@ The scripts themselves live in `skills/personal-accelerator/scripts/`, so the sk
 | `chats` | What do I keep asking AI for? | Chat export titles | VERIFIED counts |
 | `score` | Where does AI pay off? | Your task inventory | Ranked list with arithmetic |
 | `check` | Is this package complete? | A package file | Findings |
+| `resources` | What should I study next? | The resource library that ships with the skill | A filtered list with cautions |
 
 There is also [the Leverage Finder](tools/leverage-finder.html), a single web page that does what `score` does, in a browser, offline.
 
@@ -109,6 +110,18 @@ python3 accelerate.py check my-package.md --level beginner
 ```
 
 Checks a finished package: all ten sections present and in order, evidence tags in the first three sections, the opportunity list within the cap for the level, a re-audit date, no promise wording, and no em or en dashes. A pass means these six checks found nothing. It does not mean the package is right.
+
+## resources
+
+```bash
+python3 accelerate.py resources --level beginner --free
+python3 accelerate.py resources --dimension discernment --confirmed
+python3 accelerate.py resources --level intermediate --neutral --top 5
+```
+
+Filters the [learning-resource library](resources/index.md) by your level and the area you most want to build. `--free` keeps entries with a free route. `--confirmed` leaves out entries whose address nobody opened. `--neutral` keeps entries not tied to one vendor's tool, and works on the verified additions only. When nothing matches, it says INCONCLUSIVE, which means the library has a gap there.
+
+The mapping of a resource to a level and an area is BHIL's judgment. Prices and addresses were read on the date shown in the output. Check the page.
 
 ## Try them on the example
 

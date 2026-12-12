@@ -44,7 +44,7 @@ If the person wants something useful in fifteen minutes, or has no files to shar
 | P07 Knowledge Architecture | Recommend the lightest knowledge setup for the level. | `references/05-second-brain.md` | | |
 | P08 Tool Gap Analysis | Name the smallest tool for each top opportunity. | `references/06-tools-by-tier.md`, `references/09-quick-wins.md` | | |
 | P09 Package Generation | Fill the ten-section template for the level. Test every prompt once on a real sample. | `assets/package-template.md` | `scripts/check_package.py` | yes |
-| P10 Roadmap and Metrics | 30, 60 and 90 days. Baseline numbers. Re-audit date. | the level playbook | | |
+| P10 Roadmap and Metrics | 30, 60 and 90 days. Baseline numbers. Re-audit date. At most two learning resources for the biggest gap. | the level playbook, `references/10-learning-resources.md` | `scripts/resources.py` | |
 | P11 Re-Audit and Compound | Offer the 30-day sweep. At Advanced and Expert, offer to schedule it. | `references/06-tools-by-tier.md` | | |
 
 ## Working with the scripts
@@ -58,6 +58,7 @@ python3 scripts/folders.py /path/to/folder         # recurring documents from na
 python3 scripts/chats.py conversations.json        # repeated topics from titles and dates only
 python3 scripts/score.py tasks.csv --top 3         # ranked opportunities with the arithmetic
 python3 scripts/check_package.py package.md --level beginner
+python3 scripts/resources.py --level beginner --free   # a course or guide for the biggest gap, from assets/resources.json
 ```
 
 The inventory format is `assets/task-inventory-template.csv`. Frequency and time points are derived from `per_month` and `minutes`. The person judges five columns from 1 to 5 using the anchors in `references/00-canon.md`: structure, context, checkability, safety, value. Three yes or no columns trip gates: regulated, frontier, core_skill.

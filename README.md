@@ -10,7 +10,7 @@ Find where AI pays in your own work, and build what compounds. A Claude skill, a
 
 Barry Hurd Intelligence Lab · *Human-Directed. AI-Enabled. Commercially Tested.*
 
-**Jump to:** [Start here](#start-here) · [What you get](#what-you-get) · [The four levels](#the-four-levels) · [How a task is scored](#how-a-task-is-scored) · [A worked example](#a-worked-example) · [Tools](#quick-start-with-the-tools) · [Install the skill](#install-the-skill) · [Privacy](#what-it-reads-and-what-it-never-does) · [Getting help](#getting-help)
+**Jump to:** [Start here](#start-here) · [What you get](#what-you-get) · [The four levels](#the-four-levels) · [How a task is scored](#how-a-task-is-scored) · [A worked example](#a-worked-example) · [Learning resources](#learning-resources) · [Tools](#quick-start-with-the-tools) · [Install the skill](#install-the-skill) · [Privacy](#what-it-reads-and-what-it-never-does) · [Getting help](#getting-help)
 
 ## Why this exists
 
@@ -94,6 +94,26 @@ And every month the plan is checked against what actually happened.
 
 More: [the method](docs/method.md), [quick wins](docs/quick-wins.md), [second brain](docs/second-brain.md), [the prompts](prompts/README.md).
 
+## Learning resources
+
+The Accelerator tells you where AI pays in your work. It does not teach you the tools. The [learning resources](docs/resources/index.md) section points to courses, guides and frameworks that do: 17 scored in a BHIL QUADRA market report, 37 verified afterwards, and a longer directory, each with its address, price, level and one honest caution.
+
+![Three free vendor academies lead, and none of them is neutral](docs/assets/figures/png/SG14_quadra-quadrant.png)
+
+| Page | Use it for |
+| --- | --- |
+| [Where to go next](docs/resources/index.md) | Start-here paths and five checks before you spend time or money |
+| [Resource library](docs/resources/library.md) | Every entry in one place |
+| [By level and by gap](docs/resources/by-level.md) | One thing to study for your level and your biggest gap |
+| [QUADRA report](docs/resources/quadra-report.md) | The method, weights and every metric score |
+| [Verification supplement](docs/resources/supplement.md) | What changed, and what could not be confirmed |
+
+```bash
+python3 accelerate.py resources --level beginner --dimension discernment --free
+```
+
+Courses are retired and repriced every month. Each entry carries the date it was observed. Check the page before you commit.
+
 ## Quick start with the tools
 
 Python 3.9 or later, standard library only. No install step, no network calls.
@@ -148,6 +168,7 @@ Start with the [troubleshooting table](docs/getting-started.md#if-something-does
 
 ```text
 data/canon.json                    the rules: weights, bands, gates, levels (edit this)
+data/resources-supplement.json     verified learning resources (edit this), with resources-map.json and quadra-scores.csv
 skills/personal-accelerator/       the Claude skill
   SKILL.md                         pipeline and non-negotiables
   references/                      one page per step, one playbook per level
@@ -155,7 +176,8 @@ skills/personal-accelerator/       the Claude skill
   scripts/                         score, placement, timelog, folders, chats, check_package
 prompts/                           P01 to P11 for any chat assistant, plus four prompt libraries
 docs/                              guide pages, reference pages, ADRs, the Leverage Finder
-docs/assets/figures/               thirteen support graphics as PNG and SVG, and their generator
+docs/resources/                    learning-resource library, the QUADRA report and its verification supplement
+docs/assets/figures/               fourteen support graphics as PNG and SVG, and their generator
 docs/assets/promo/                 the promo film: full cut, short cut and the README GIF
 examples/                          a complete synthetic worked example
 evals/                             test scenarios for the skill
@@ -169,7 +191,7 @@ accelerate.py                      one front door for the analysis tools
 
 ## One source of truth
 
-`data/canon.json` holds every weight, band, gate and level. `tools/build.py` generates the skill's copy of the canon, the reference pages, the browser tool's rules and the worked example outputs from it. The drift gate fails CI if a generated file is edited by hand, and a test runs the browser tool's scoring against the Python scoring so the two cannot disagree. Ten of the thirteen figures read the same file. See [figures](docs/figures.md).
+`data/canon.json` holds every weight, band, gate and level. `tools/build.py` generates the skill's copy of the canon, the reference pages, the browser tool's rules and the worked example outputs from it. The drift gate fails CI if a generated file is edited by hand, and a test runs the browser tool's scoring against the Python scoring so the two cannot disagree. Ten of the fourteen figures read the same file. See [figures](docs/figures.md).
 
 ```bash
 python3 tools/validate.py && python3 tools/selftest.py && python3 tools/build.py --check

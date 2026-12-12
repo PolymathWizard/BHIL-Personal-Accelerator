@@ -30,3 +30,4 @@ jobs:
           python3 accelerate.py score examples/maya-tasks.csv --top 3
           python3 accelerate.py place examples/maya-placement.json
           python3 accelerate.py check examples/maya-package.md --level intermediate
+          python3 accelerate.py resources --level beginner --free --top 3

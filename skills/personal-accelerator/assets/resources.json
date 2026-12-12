@@ -1,0 +1,1058 @@
+{
+ "observed": "2026-12-12",
+ "resources": [
+  {
+   "id": "Q01",
+   "name": "OpenAI Academy",
+   "provider": "OpenAI",
+   "url": "https://academy.openai.com",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Automation and building"
+   ],
+   "price": "Free with a ChatGPT account [C]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "ChatGPT-centric; badges not certifications; formal OpenAI Certified is invite-only for Enterprise/Edu [C]",
+   "quadrant": "Leader",
+   "composite": 77.2
+  },
+  {
+   "id": "Q02",
+   "name": "Anthropic Academy / Claude Academy (AI Fluency)",
+   "provider": "Anthropic",
+   "url": "https://www.anthropic.com/learn",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Discernment"
+   ],
+   "price": "Free; Claude Academy needs no sign-in [V]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Reach unproven; product tracks are Claude-specific",
+   "quadrant": "Leader",
+   "composite": 76.3
+  },
+  {
+   "id": "Q03",
+   "name": "Microsoft Learn + AI Skills Navigator (Copilot training)",
+   "provider": "Microsoft",
+   "url": "https://aiskillsnavigator.microsoft.com/",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Description",
+    "Delegation"
+   ],
+   "price": "Free [C]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Copilot lock-in; Navigator in public preview, English only [U]; training URLs churn [V]",
+   "quadrant": "Leader",
+   "composite": 75.6
+  },
+  {
+   "id": "Q04",
+   "name": "Google AI Essentials (+ Google Prompting Essentials)",
+   "provider": "Google (Coursera)",
+   "url": "https://www.coursera.org/specializations/ai-essentials-google",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Description"
+   ],
+   "price": "$49/month after 7-day trial (US/CA); financial aid; in Coursera Plus [C]",
+   "free": false,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Gemini/Workspace tilt; \"no graded exercises are listed\" (independent review) [U]; thin on agents",
+   "quadrant": "Challenger",
+   "composite": 71.1
+  },
+  {
+   "id": "Q05",
+   "name": "DeepLearning.AI, Generative AI for Everyone",
+   "provider": "DeepLearning.AI (Andrew Ng)",
+   "url": "https://www.coursera.org/learn/generative-ai-for-everyone",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free to audit; paid certificate [C]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Awareness, not hands-on workflow; one short course",
+   "quadrant": "Challenger",
+   "composite": 66.9
+  },
+  {
+   "id": "Q06",
+   "name": "Vanderbilt, Prompt Engineering for ChatGPT (Jules White)",
+   "provider": "Vanderbilt (Jules White)",
+   "url": "https://www.coursera.org/learn/prompt-engineering",
+   "url_status": "listed",
+   "level": "Intermediate",
+   "dimensions": [
+    "Description"
+   ],
+   "price": "Free to audit; Coursera subscription for certificate [C]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "\"ChatGPT\" framing ages; some courses need ChatGPT Plus [U]",
+   "quadrant": "Leader",
+   "composite": 71.4
+  },
+  {
+   "id": "Q07",
+   "name": "LinkedIn Learning AI library (incl. Career Essentials in GenAI)",
+   "provider": "LinkedIn Learning",
+   "url": "https://www.linkedin.com/learning/topics/artificial-intelligence",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Description"
+   ],
+   "price": "Subscription; 1-month free trial [U]",
+   "free": false,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Passive video; light assessment",
+   "quadrant": "Leader",
+   "composite": 69.4
+  },
+  {
+   "id": "Q08",
+   "name": "Udemy top AI/ChatGPT bestsellers",
+   "provider": "Udemy instructors",
+   "url": "https://www.udemy.com/topic/chatgpt/",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Description"
+   ],
+   "price": "Frequently ~$15.99 on sale [V]",
+   "free": false,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Uneven quality; weak credential; \"10x productivity\" marketing [S]",
+   "quadrant": "Niche Player",
+   "composite": 59.9
+  },
+  {
+   "id": "Q09",
+   "name": "Learn Prompting",
+   "provider": "Learn Prompting (Sander Schulhoff)",
+   "url": "https://learnprompting.org",
+   "url_status": "listed",
+   "level": "Intermediate",
+   "dimensions": [
+    "Description"
+   ],
+   "price": "Guide free; Plus courses (e.g., listed at $21) [V]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Unverifiable reach; drift away from business users",
+   "quadrant": "Visionary",
+   "composite": 65.3
+  },
+  {
+   "id": "Q10",
+   "name": "One Useful Thing / Ethan Mollick (Wharton)",
+   "provider": "Ethan Mollick / Wharton",
+   "url": "https://www.oneusefulthing.org",
+   "url_status": "listed",
+   "level": "Intermediate",
+   "dimensions": [
+    "Discernment",
+    "Delegation"
+   ],
+   "price": "Free (paid tier optional) [V]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Not a structured curriculum; no assessment or credential",
+   "quadrant": "Leader",
+   "composite": 73.2
+  },
+  {
+   "id": "Q11",
+   "name": "Section (AI Academy)",
+   "provider": "Section (Greg Shove, CEO; founded by Scott Galloway)",
+   "url": "https://www.sectionai.com/pricing",
+   "url_status": "listed",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Systems"
+   ],
+   "price": "Free Basic; Premium $750/yr [V]; team pricing on request",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Enterprise focus; $750/yr; thin independent learner reviews",
+   "quadrant": "Visionary",
+   "composite": 73.7
+  },
+  {
+   "id": "Q12",
+   "name": "SmarterX / Marketing AI Institute AI Academy",
+   "provider": "SmarterX / Marketing AI Institute (Paul Roetzer)",
+   "url": "https://www.marketingaiinstitute.com/education/ai-mastery-membership",
+   "url_status": "listed",
+   "level": "Intermediate",
+   "dimensions": [
+    "Diligence",
+    "Delegation"
+   ],
+   "price": "Free Intro to AI class; AI Mastery $999/user/yr [V]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "$999/yr; reach unverified; marketing-centric",
+   "quadrant": "Visionary",
+   "composite": 68.5
+  },
+  {
+   "id": "Q13",
+   "name": "Maven AI cohort courses",
+   "provider": "Maven instructors",
+   "url": "https://maven.com/courses/for-everyone",
+   "url_status": "listed",
+   "level": "Advanced",
+   "dimensions": [
+    "Automation and building",
+    "Systems"
+   ],
+   "price": "Often around $999 per cohort (e.g., Claude for Non-Technical Operators) [V]",
+   "free": false,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "High price; quality varies by instructor; small scale",
+   "quadrant": "Visionary",
+   "composite": 65.6
+  },
+  {
+   "id": "Q14",
+   "name": "The Rundown AI (newsletter + AI University)",
+   "provider": "The Rundown (Rowan Cheung)",
+   "url": "https://www.therundown.ai",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free newsletter; paid courses [U]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "News, not skill-building; sponsorship-driven",
+   "quadrant": "Challenger",
+   "composite": 61.4
+  },
+  {
+   "id": "Q15",
+   "name": "Elements of AI (University of Helsinki / MinnaLearn)",
+   "provider": "University of Helsinki / MinnaLearn",
+   "url": "https://www.elementsofai.com",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free, including certificate [C]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Pre-LLM framing; no tool workflows",
+   "quadrant": "Challenger",
+   "composite": 62.6
+  },
+  {
+   "id": "Q16",
+   "name": "IBM SkillsBuild",
+   "provider": "IBM",
+   "url": "https://skillsbuild.org",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Diligence"
+   ],
+   "price": "Free [C]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "Generic; low visibility with professionals",
+   "quadrant": "Challenger",
+   "composite": 62.9
+  },
+  {
+   "id": "Q17",
+   "name": "YouTube creator tier (Jeff Su, Skill Leap AI, Futurepedia)",
+   "provider": "Independent YouTubers",
+   "url": "https://www.youtube.com/@SkillLeapAI/playlists",
+   "url_status": "listed",
+   "level": "Beginner",
+   "dimensions": [
+    "Description",
+    "Systems"
+   ],
+   "price": "Free (Skill Leap sells a course library) [V]",
+   "free": true,
+   "tied_to": "",
+   "reference_only": false,
+   "source": "QUADRA report, December 2026",
+   "caution": "No structure, assessment or credential",
+   "quadrant": "Challenger",
+   "composite": 64.3
+  },
+  {
+   "id": "A1",
+   "name": "Microsoft Copilot adoption hub",
+   "provider": "Microsoft",
+   "url": "https://adoption.microsoft.com/en-us/copilot/",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Description"
+   ],
+   "price": "Free, no sign-in",
+   "free": true,
+   "tied_to": "Microsoft 365 Copilot",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Single vendor and promotional. Use it for how, not for whether.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "A2",
+   "name": "Microsoft Copilot Prompt Gallery",
+   "provider": "Microsoft",
+   "url": "https://adoption.microsoft.com/en-us/copilot/prompt-gallery/",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Description"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Microsoft 365 Copilot",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Builds prompt copying, not briefing skill. Pair it with a prompting course.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "A3",
+   "name": "Microsoft Copilot Success Kit",
+   "provider": "Microsoft",
+   "url": "https://adoption.microsoft.com/en-us/copilot/success-kit/",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Systems"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Microsoft 365 Copilot",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Assumes paid Copilot licences.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "A4",
+   "name": "Microsoft Copilot user engagement tools and templates",
+   "provider": "Microsoft",
+   "url": "https://adoption.microsoft.com/en-us/copilot/user-engagement-tools-and-templates/",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Description"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Microsoft 365 Copilot",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Assumes paid Copilot licences.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "A5",
+   "name": "Google Workspace with Gemini: Prompting Guide 101",
+   "provider": "Google",
+   "url": "https://services.google.com/fh/files/misc/workspace_with_gemini_prompting_guide.pdf",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Description"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Google Workspace",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Older 2024 editions use old product names. Check which edition you have.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "A6",
+   "name": "Prompting best practices (Claude documentation)",
+   "provider": "Anthropic",
+   "url": "https://docs.anthropic.com/claude/prompt-library",
+   "url_status": "opened",
+   "level": "Intermediate",
+   "dimensions": [
+    "Description"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Claude",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Written for people building on the API. Leans Advanced.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "A7",
+   "name": "Claude Code prompt library",
+   "provider": "Anthropic",
+   "url": "https://code.claude.com/docs/en/prompt-library",
+   "url_status": "seen",
+   "level": "Advanced",
+   "dimensions": [
+    "Automation and building"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Claude Code",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "For semi-technical readers only. Not for beginner paths.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "B1",
+   "name": "Zapier AI Fluency Rubric V2",
+   "provider": "Zapier",
+   "url": "https://zapier.com/blog/raising-ai-fluency-bar-in-hiring/",
+   "url_status": "opened",
+   "level": "Intermediate",
+   "dimensions": [
+    "Automation and building",
+    "Diligence"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Written for hiring at an AI-first software company, so its Capable bar is high for most organisations.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "B2",
+   "name": "Zapier HR-Led AI Transformation Work Kit",
+   "provider": "Zapier",
+   "url": "https://zapier.com/playbooks/hr-automation",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Systems"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Mostly tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "HR focus, and it includes the older version of the rubric.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "B3",
+   "name": "Zapier Academy",
+   "provider": "Zapier",
+   "url": "https://academy.zapier.com",
+   "url_status": "not_opened",
+   "level": "Advanced",
+   "dimensions": [
+    "Automation and building"
+   ],
+   "price": "Not confirmed",
+   "free": false,
+   "tied_to": "Zapier",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Contents, prices and dates were not verified. Open it before relying on it.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "B4",
+   "name": "HubSpot Academy: AI for Marketing",
+   "provider": "HubSpot",
+   "url": "https://academy.hubspot.com",
+   "url_status": "not_opened",
+   "level": "Beginner",
+   "dimensions": [
+    "Description",
+    "Delegation"
+   ],
+   "price": "Free with a HubSpot Academy account [C]",
+   "free": true,
+   "tied_to": "Mostly tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "The link is the Academy home page. The course page itself was not opened.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "B5",
+   "name": "Salesforce Trailhead: Agentblazer Champion",
+   "provider": "Salesforce",
+   "url": "https://www.salesforce.com/blog/becoming-an-agentblazer/",
+   "url_status": "seen",
+   "level": "Advanced",
+   "dimensions": [
+    "Automation and building"
+   ],
+   "price": "Free with a Trailhead account",
+   "free": true,
+   "tied_to": "Salesforce Agentforce",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Salesforce-specific. The top tier needs a paid exam, reported at USD 200 [U].",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "C1",
+   "name": "Talking to AI: Prompt Engineering for Project Managers",
+   "provider": "Project Management Institute",
+   "url": "https://www.pmi.org/shop/p-/elearning/talking-to-ai-prompt-engineering-for-project-managers/el128",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Description"
+   ],
+   "price": "Free on the shop page [V]. An earlier blog said USD 19 for non-members [V].",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "PMI's catalogue mixes free, member-only and paid courses. Check the price at checkout.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "C2",
+   "name": "Practical Application of Generative AI for Project Managers",
+   "provider": "Project Management Institute",
+   "url": "https://www.pmi.org/shop/p-/elearning/practical-application-of-generative-ai-for-project-managers/el173",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Automation and building",
+    "Systems"
+   ],
+   "price": "Free [V]",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Project-management framing throughout.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "C3",
+   "name": "Generative AI Overview for Project Managers",
+   "provider": "Project Management Institute",
+   "url": "https://www.pmi.org",
+   "url_status": "not_opened",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free, no membership needed [C]",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "The course page was not opened. Older than the other two PMI courses.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "C4",
+   "name": "Generative AI Essentials: Overview and Impact",
+   "provider": "University of Michigan via Coursera",
+   "url": "https://www.coursera.org/learn/generative-ai-essentials",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Discernment",
+    "Delegation"
+   ],
+   "price": "Free to audit",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Conceptual, with little hands-on practice.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "C5",
+   "name": "Generative AI Assistants Specialization",
+   "provider": "Vanderbilt University via Coursera",
+   "url": "https://www.coursera.org/specializations/generative-ai-assistants",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Systems",
+    "Discernment"
+   ],
+   "price": "Coursera subscription",
+   "free": false,
+   "tied_to": "Mostly ChatGPT",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "ChatGPT-centred. Check that it matches the current product.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "C6",
+   "name": "Operationalizing No-Code AI with Zapier: Automation and Plans",
+   "provider": "Coursera",
+   "url": "https://www.coursera.org/learn/operationalizing-no-code-ai-with-zapier-automation-and-plans",
+   "url_status": "seen",
+   "level": "Advanced",
+   "dimensions": [
+    "Automation and building"
+   ],
+   "price": "Enrol for free [S]",
+   "free": true,
+   "tied_to": "Multi-tool",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Useful but unproven: no instructor or date could be confirmed.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "C7",
+   "name": "SkillUp: Free AI Automation Course",
+   "provider": "Simplilearn",
+   "url": "https://www.simplilearn.com/free-ai-automation-skillup",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Automation and building"
+   ],
+   "price": "Free with certificate [S]",
+   "free": true,
+   "tied_to": "Zapier and ChatGPT",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Hosted on a lead-generation platform. Treat as useful but unproven.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "C8",
+   "name": "Wharton AI and Analytics: Professional Learning Hub",
+   "provider": "Wharton School",
+   "url": "https://ai-analytics.wharton.upenn.edu/for-industry/professional-learning-hub/",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Systems"
+   ],
+   "price": "Free reports. Executive courses are paid.",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Mostly reading, not practice.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D1",
+   "name": "AI Literacy Framework (TEN 07-25)",
+   "provider": "US Department of Labor",
+   "url": "https://www.dol.gov/newsroom/releases/eta/eta20260213",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Discernment",
+    "Diligence"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Guidance for designing a programme. It is not a course.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D2",
+   "name": "AI Skills Hub (AI Skills Boost)",
+   "provider": "UK Government with industry partners",
+   "url": "https://aiskillshub.org.uk",
+   "url_status": "not_opened",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Description"
+   ],
+   "price": "Free for UK adults",
+   "free": true,
+   "tied_to": "Multi-vendor",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "UK adults only, at beginner depth. The address comes from one secondary source, so open it before relying on it.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D3",
+   "name": "Responsible AI for Public Professionals: Using Generative AI at Work",
+   "provider": "InnovateUS",
+   "url": "https://innovate-us.org/course/responsible-ai-for-public-professionals-using-generative-ai-at-work/",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Diligence",
+    "Description"
+   ],
+   "price": "Free, open to anyone [V]",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Public-sector examples, and it dates from mid-2024.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D4",
+   "name": "Responsible AI for Public Organizations",
+   "provider": "InnovateUS",
+   "url": "https://innovate-us.org/course/responsible-ai-for-public-organizations",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Diligence"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Public-sector framing.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D5",
+   "name": "Responsible AI for Public Sector Legal Professionals",
+   "provider": "InnovateUS",
+   "url": "https://innovate-us.org/course/responsible-ai-for-public-sector-legal-professionals/",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Diligence"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Government legal settings only.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D6",
+   "name": "InnovateUS live workshops and course catalogue",
+   "provider": "InnovateUS",
+   "url": "https://innovate-us.org/course",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Session quality varies and dates change.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D7",
+   "name": "Repository of AI literacy practices",
+   "provider": "EU AI Office",
+   "url": "https://digital-strategy.ec.europa.eu/en/library/living-repository-foster-learning-and-exchange-ai-literacy",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Diligence"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "For learning and compliance leads. It is not a course.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D8",
+   "name": "AI talent, skills and literacy (Article 4 page)",
+   "provider": "European Commission",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-talent-skills-and-literacy",
+   "url_status": "opened",
+   "level": "Beginner",
+   "dimensions": [
+    "Diligence"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Not applicable",
+   "reference_only": true,
+   "source": "Verification supplement, December 2026",
+   "caution": "Policy text, not training.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "D9",
+   "name": "Digital Skills and Jobs Platform training catalogue",
+   "provider": "European Union",
+   "url": "https://digital-skills-jobs.europa.eu/en/learning-space/training-catalogue/talking-ai-prompt-engineering-project-managers-project-management",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free directory",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": true,
+   "source": "Verification supplement, December 2026",
+   "caution": "A directory. Quality depends on the course listed.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "E1",
+   "name": "The Human Advantage: What AI Can't Do Without You",
+   "provider": "Jeremy Utley",
+   "url": "https://www.penguinrandomhouse.com/books/834423/the-human-advantage-by-jeremy-utley/",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Description"
+   ],
+   "price": "USD 27.99 hardcover",
+   "free": false,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "One month old at the time of checking, with no independent reviews yet.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "E2",
+   "name": "FIXIT research white paper",
+   "provider": "Jeremy Utley and Kian Gohar",
+   "url": "https://howtofixit.ai/",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "No date could be confirmed.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "E3",
+   "name": "AI Mindset and GenAI Quick Start Guide",
+   "provider": "Conor Grennan",
+   "url": "https://www.ai-mindset.ai/",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free guide. Course prices not confirmed.",
+   "free": true,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Mostly paid. Check prices.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "W1",
+   "name": "Generative AI for Executives",
+   "provider": "Amazon Web Services",
+   "url": "https://skillbuilder.aws/learn/9EBNY921AD/generative-ai-for-executives/YF6GW2BT1E",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "Free with an AWS Skill Builder sign-in",
+   "free": true,
+   "tied_to": "AWS services",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Framed around AWS services.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "W2",
+   "name": "Generative AI Learning Plan for Decision Makers",
+   "provider": "Amazon Web Services",
+   "url": "https://www.aboutamazon.com/news/aws/aws-free-ai-skills-training-courses",
+   "url_status": "seen",
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Diligence"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "AWS-flavoured",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "The plan page itself was not opened. The link is the announcement.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "W3",
+   "name": "Generative AI Explained",
+   "provider": "NVIDIA Deep Learning Institute",
+   "url": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-FX-07+V1",
+   "url_status": "not_opened",
+   "level": "Beginner",
+   "dimensions": [
+    "Discernment"
+   ],
+   "price": "Free",
+   "free": true,
+   "tied_to": "Tool-agnostic concepts",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Probably retired or about to be. Check before recommending.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "W4",
+   "name": "Harvard AI courses for managers and professionals",
+   "provider": "Harvard Business School Online and Harvard Kennedy School",
+   "url": "https://pll.harvard.edu/subject/artificial-intelligence",
+   "url_status": "seen",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Discernment"
+   ],
+   "price": "USD 250 to USD 1,995, from catalogue text [U]",
+   "free": false,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Prices were not confirmed on the course pages.",
+   "quadrant": "",
+   "composite": null
+  },
+  {
+   "id": "W5",
+   "name": "Artificial Intelligence: Implications for Business Strategy",
+   "provider": "MIT Sloan Executive Education",
+   "url": "https://executive.mit.edu/course/artificial-intelligence/a056g00000URaa3AAD.html",
+   "url_status": "opened",
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation"
+   ],
+   "price": "USD 3,850 [V]. One aggregator still lists USD 3,200.",
+   "free": false,
+   "tied_to": "Tool-agnostic",
+   "reference_only": false,
+   "source": "Verification supplement, December 2026",
+   "caution": "Expensive, and about strategy more than daily practice.",
+   "quadrant": "",
+   "composite": null
+  }
+ ]
+}

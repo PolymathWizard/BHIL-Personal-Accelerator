@@ -215,10 +215,53 @@ def check_figures():
     return v
 
 
+def check_resources():
+    """The resource library parses, its scores reproduce, and every supplement entry is well formed."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import resources_lib as rl
+    v = []
+    quadra, directory, findings = rl.load_quadra()
+    v += [f"QUADRA arithmetic: {f}" for f in findings]
+    if len(quadra) != 17:
+        v.append("the QUADRA roster must have 17 scored resources")
+    if sorted(r["rank"] for r in quadra) != list(range(1, 18)):
+        v.append("QUADRA ranks must run 1 to 17")
+    supp = rl.load_supplement()
+    seen = set()
+    for r in supp["resources"]:
+        rid = r.get("id", "?")
+        if rid in seen:
+            v.append(f"duplicate resource id {rid}")
+        seen.add(rid)
+        if r.get("level") not in rl.LEVELS:
+            v.append(f"{rid}: level must be one of the four levels")
+        dims = r.get("dimensions", [])
+        if not 1 <= len(dims) <= 2 or any(d not in rl.DIMENSIONS for d in dims):
+            v.append(f"{rid}: needs one or two valid dimensions")
+        if not str(r.get("url", "")).startswith("https://"):
+            v.append(f"{rid}: address must start with https://")
+        if r.get("url_status") not in ("opened", "seen", "not_opened"):
+            v.append(f"{rid}: url_status must be opened, seen or not_opened")
+        if any(ch not in supp["meta"]["topic_flags"] for ch in r.get("topics", "")):
+            v.append(f"{rid}: unknown topic letter")
+        for field in ("name", "provider", "price", "evidence", "description", "strength", "caution", "currency"):
+            if not str(r.get(field, "")).strip():
+                v.append(f"{rid}: {field} is empty")
+    for r in quadra + supp["resources"]:
+        if r["level"] not in rl.LEVELS or any(d not in rl.DIMENSIONS for d in r["dimensions"]):
+            v.append(f"{r['id']}: bad level or dimension mapping")
+    with open(os.path.join(ROOT, rl.REPORT), encoding="utf-8") as fh:
+        report = fh.read()
+    for banned in ("Price anchor", "Target coordinates", "For BHIL as a new entrant"):
+        if banned in report:
+            v.append(f"the public QUADRA copy contains internal strategy text: '{banned}'")
+    return v
+
+
 def main():
     c = load_canon()
     groups = [("canon", check_canon(c)), ("skill", check_skill(c)),
-              ("prompts", check_prompts(c)), ("links", check_links()), ("figures", check_figures())]
+              ("prompts", check_prompts(c)), ("links", check_links()), ("figures", check_figures()), ("resources", check_resources())]
     count = 0
     for label, violations in groups:
         for item in violations:

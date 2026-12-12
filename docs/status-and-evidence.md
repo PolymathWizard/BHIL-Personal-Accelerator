@@ -15,6 +15,7 @@ Version 0.1.0 is a draft. This page says what has been checked, what has not, an
 | Skill meets the format limits | VERIFIED | Validator checks name, description length, body length and that every referenced file exists |
 | Worked example passes its own checker | VERIFIED | Test |
 | Documentation links resolve | VERIFIED | Validator, plus a strict documentation build |
+| QUADRA scores follow from their metric values and weights | VERIFIED | The build re-computes all 17 execution, vision and composite scores and every quadrant, and fails on a mismatch |
 
 ## What is not yet checked
 
@@ -27,6 +28,8 @@ Version 0.1.0 is a draft. This page says what has been checked, what has not, an
 | Skill triggering on natural requests | UNCORROBORATED | Test at least ten phrasings, including ones that should not trigger. |
 | Chat export reader on real exports | UNCORROBORATED | Tested on synthetic fixtures only. Layouts differ and change. |
 | Plugin manifest fields | UNCORROBORATED | Written from documentation as understood at build time. Install it in a current Claude Code and confirm. |
+| Addresses, prices and dates in the resource library | Mixed, tagged per entry | 37 additions were confirmed on 12 December 2026, most from search results that quoted the primary page. 13 addresses from the report and about 60 named candidates were not confirmed. See the verification supplement. |
+| Level and area assigned to each learning resource | INFERENCE | BHIL judgment. Compare with what people report after using a resource. |
 | Claims about product features in the tools reference | STATED | Vendor documentation, which changes. Re-verify at each release. |
 
 Nothing here has been validated as improving outcomes for a group of users. The project does not claim that it has.

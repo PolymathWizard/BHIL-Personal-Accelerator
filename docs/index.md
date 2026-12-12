@@ -62,6 +62,7 @@ A 10X candidate is a single task that is still marked Automate after every gate:
 | [Quick wins](quick-wins.md) | Sixteen small setups, easiest first |
 | [Analysis tools](analysis-tools.md) | Six commands that read your own material and print a report |
 | [Prompts](prompts/index.md) | P01 to P11 and four prompt libraries |
+| [Learning resources](resources/index.md) | Courses, guides and frameworks by level and by gap, with the BHIL QUADRA market report behind them |
 | [Reference](reference/rubric.md) | The rubric, the levels and the prompt set, generated from the canon |
 | [Privacy and guardrails](privacy.md) | What is read, what never happens, and the data classes |
 | [Status and evidence](status-and-evidence.md) | What is tested, what is not, and what each claim rests on |

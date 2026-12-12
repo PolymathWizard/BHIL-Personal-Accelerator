@@ -16,6 +16,7 @@ Edit only canonical sources. Then run `python3 tools/build.py`.
 | `skills/personal-accelerator/references/05`, `07`, `08`, `09` | `docs/second-brain.md`, `docs/privacy.md`, `docs/evidence-tiers.md`, `docs/quick-wins.md` |
 | `prompts/**` | `docs/prompts/**` |
 | `examples/maya-week-log.csv`, `maya-tasks.csv`, `maya-placement.json`, `maya-package.md` | `examples/maya-inventory-draft.csv`, `maya-opportunities.md`, `maya-placement.md`, `docs/example-package.md` |
+| `docs/resources/quadra-report.md`, `data/resources-supplement.json`, `data/resources-map.json` | `docs/resources/library.md`, `docs/resources/by-level.md`, `data/quadra-scores.csv`, `skills/personal-accelerator/assets/resources.json`, `skills/personal-accelerator/references/10-learning-resources.md` |
 | `skills/personal-accelerator/**` | `dist/personal-accelerator.zip`, `dist/personal-accelerator.skill` (run `python3 tools/package_skill.py`) |
 
 Derived files start with a banner naming their source.
@@ -50,6 +51,8 @@ All must pass. If documentation changed, also run `mkdocs build --strict`.
 
 ## Things an agent must not do here
 
+- Add the internal sections of the QUADRA report (recommendations and price anchors addressed to BHIL) to the public copy. The validator blocks it.
+- Add a learning resource whose address nobody has opened without marking it `not_opened`.
 - Read a user's files, mail or chat history outside what the consent table allows.
 - Change scoring weights in the middle of an engagement.
 - Add a script that writes outside the path the user gave with `--out`.

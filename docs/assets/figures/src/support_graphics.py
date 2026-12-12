@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BHIL Personal Accelerator support graphics SG01 to SG13.
+"""BHIL Personal Accelerator support graphics SG01 to SG14.
 
 Writes self-contained SVG (brand fonts embedded) to ./out/svg and 2x PNG to ./out/png.
 Register: BHIL Brand Guidelines v1.0, white ground, 760x460 logical canvas.
@@ -526,10 +526,67 @@ def sg13():
     return f
 
 
+def sg14():
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import resources_lib
+    quadra, _directory, _findings = resources_lib.load_quadra()
+    quadra.sort(key=lambda r: r["rank"])
+    f = Fig(14, "RESOURCE LIBRARY", "Three free vendor academies lead, and none of them is neutral",
+            "Seventeen resources scored in the BHIL QUADRA report. Midlines at 65. Scores are analyst judgments against a locked rubric.",
+            source="SOURCE  BHIL QUADRA REPORT · DECEMBER 2026 · NUMBER = RANK")
+    x0, x1, y0, y1 = 70, 470, 104, 392          # plot box
+    cmin, cmax, amin, amax = 45, 90, 52, 84     # vision on x, execution on y
+    px = lambda c: x0 + (c - cmin) / (cmax - cmin) * (x1 - x0)
+    py = lambda a: y1 - (a - amin) / (amax - amin) * (y1 - y0)
+    f.rect(x0, y0, x1 - x0, y1 - y0, RULE, "none")
+    f.line(px(65), y0, px(65), y1, INK, 0.8, dash="3 3")
+    f.line(x0, py(65), x1, py(65), INK, 0.8, dash="3 3")
+    for lab, x, y, anchor in (("LEADERS", px(80) - 6, y0 + 13, "end"), ("CHALLENGERS", x0 + 6, y0 + 13, "start"),
+                              ("VISIONARIES", x1 - 6, y1 - 7, "end"), ("NICHE", x0 + 6, y1 - 7, "start")):
+        f.t(x, y, lab, "mono", 6.5, BLUE3, w=500, ls=0.18, anchor=anchor)
+    f.rect(px(80), py(amax), px(cmax) - px(80), py(70) - py(amax), COPPER, "none", 1.2, dash="4 3")
+    f.t(px(85), py(77.6), "NOBODY", "mono", 6, COPPER, w=500, ls=0.14, anchor="middle")
+    f.t(px(85), py(76.4), "IS HERE", "mono", 6, COPPER, w=500, ls=0.14, anchor="middle")
+    for v in (50, 65, 80):
+        f.t(px(v), y1 + 12, str(v), "mono", 6.5, STONE, anchor="middle")
+    for v in (55, 65, 75):
+        f.t(x0 - 7, py(v) + 2.5, str(v), "mono", 6.5, STONE, anchor="end")
+    f.t((x0 + x1) / 2, y1 + 24, "COMPLETENESS OF VISION", "mono", 6.3, BLUE3, w=500, ls=0.18, anchor="middle")
+    f.el.append(f'<text transform="translate({x0 - 28},{(y0 + y1) / 2}) rotate(-90)" font-family="{FAM["mono"]}" font-size="6.3" '
+                f'font-weight="500" fill="{BLUE3}" text-anchor="middle" letter-spacing="0.18em">ABILITY TO EXECUTE</text>')
+    style = {"Leader": (NAVY, NAVY, WHITE), "Challenger": (BLUE2, BLUE2, WHITE), "Visionary": (BLUE2, WHITE, BLUE3), "Niche Player": (STONE, WHITE, STONE)}
+    for r in quadra:
+        c, fill, tc = style[r["quadrant"]]
+        x, y = px(r["cov"]), py(r["ate"])
+        f.el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.2" fill="{fill}" stroke="{c}" stroke-width="1.2"/>')
+        f.t(round(x, 1), round(y + 2.4, 1), str(r["rank"]), "mono", 6.4, tc, w=500, anchor="middle")
+    lx = 492
+    f.t(lx, 104, "RANK", "mono", 6, BLUE3, w=500, ls=0.16)
+    f.t(lx + 30, 104, "RESOURCE", "mono", 6, BLUE3, w=500, ls=0.16)
+    f.t(724, 104, "SCORE", "mono", 6, BLUE3, w=500, ls=0.16, anchor="end")
+    short = {"Anthropic Academy / Claude Academy (AI Fluency)": "Anthropic / Claude Academy", "Microsoft Learn + AI Skills Navigator (Copilot training)": "Microsoft Learn / Navigator",
+             "Google AI Essentials (+ Google Prompting Essentials)": "Google AI Essentials", "DeepLearning.AI, Generative AI for Everyone": "GenAI for Everyone (Ng)",
+             "Vanderbilt, Prompt Engineering for ChatGPT (Jules White)": "Vanderbilt Prompt Eng.", "LinkedIn Learning AI library (incl. Career Essentials in GenAI)": "LinkedIn Learning",
+             "Udemy top AI/ChatGPT bestsellers": "Udemy bestsellers", "One Useful Thing / Ethan Mollick (Wharton)": "One Useful Thing (Mollick)",
+             "Section (AI Academy)": "Section", "SmarterX / Marketing AI Institute AI Academy": "SmarterX / MAII", "Maven AI cohort courses": "Maven cohorts",
+             "The Rundown AI (newsletter + AI University)": "The Rundown AI", "Elements of AI (University of Helsinki / MinnaLearn)": "Elements of AI",
+             "YouTube creator tier (Jeff Su, Skill Leap AI, Futurepedia)": "YouTube creator tier"}
+    for i, r in enumerate(quadra):
+        y = 112 + i * 16.6
+        f.line(lx, y, 724, y, RULE, 0.6)
+        c, fill, tc = style[r["quadrant"]]
+        f.el.append(f'<circle cx="{lx + 8}" cy="{y + 8.6}" r="5.6" fill="{fill}" stroke="{c}" stroke-width="1"/>')
+        f.t(lx + 8, y + 10.8, str(r["rank"]), "mono", 5.6, tc, w=500, anchor="middle")
+        f.t(lx + 30, y + 11.2, short.get(r["name"], r["name"]), "sans", 7.8, INK, w=600 if r["rank"] <= 3 else 400)
+        f.t(724, y + 11.2, f"{r['composite']:.1f}", "mono", 7.4, INK, w=500, anchor="end")
+    f.line(lx, 112 + 17 * 16.6, 724, 112 + 17 * 16.6, RULE, 0.6)
+    return f
+
+
 FIGS = [("SG01_method", sg01), ("SG02_scoring-rubric", sg02), ("SG03_bands-and-gates", sg03), ("SG04_four-levels", sg04),
         ("SG05_placement", sg05), ("SG06_worked-example", sg06), ("SG07_evidence-tags", sg07), ("SG08_privacy", sg08),
         ("SG09_tool-ladder", sg09), ("SG10_package", sg10), ("SG11_ways-in", sg11), ("SG12_re-audit-loop", sg12),
-        ("SG13_support-routing", sg13)]
+        ("SG13_support-routing", sg13), ("SG14_quadra-quadrant", sg14)]
 
 
 def main():

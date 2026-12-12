@@ -21,6 +21,10 @@ Credit is consolidated here. Guide pages do not carry inline citations. Tags for
 | The `AGENTS.md` convention | The Agentic AI Foundation under the Linux Foundation. https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation |
 | Read and act separation, independent verifier, human-only decisions | BHIL Agent Guardrail Team. https://github.com/PolymathWizard/BHIL-Agent-Guardrail-Team |
 
+## The resource library
+
+The learning-resource pages draw on the BHIL QUADRA report "The How to Use AI at Work Learning Market for Beginner and Intermediate Professionals" (December 2026) and a verification pass on 12 December 2026. The report's numbered source list is reproduced at the end of the report page. Addresses for every other entry sit beside the entry in the library. Workforce proficiency figures quoted on those pages come from Section's AI Proficiency Report (July 2026), as cited in the QUADRA report. Listing a resource is not an endorsement, and no provider paid or was asked to be listed.
+
 This project names these works and summarises ideas in its own words. It does not reproduce their text or materials.
 
 ## A licence note on the fluency framework

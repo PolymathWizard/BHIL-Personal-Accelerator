@@ -1,0 +1,138 @@
+{
+ "meta": {
+  "note": "Maps each of the 17 scored QUADRA resources to one Personal Accelerator level and one or two maturity dimensions. These mappings are BHIL analyst INFERENCE, not part of the QUADRA report.",
+  "score_names": {
+   "1": "OpenAI Academy",
+   "2": "Anthropic / Claude Academy",
+   "3": "Microsoft Learn / Navigator",
+   "4": "Google AI Essentials",
+   "5": "DeepLearning.AI GenAI for Everyone",
+   "6": "Vanderbilt Prompt Eng.",
+   "7": "LinkedIn Learning",
+   "8": "Udemy bestsellers",
+   "9": "Learn Prompting",
+   "10": "One Useful Thing (Mollick)",
+   "11": "Section",
+   "12": "SmarterX / MAII",
+   "13": "Maven cohorts",
+   "14": "The Rundown AI",
+   "15": "Elements of AI",
+   "16": "IBM SkillsBuild",
+   "17": "YouTube creator tier"
+  }
+ },
+ "map": {
+  "1": {
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Automation and building"
+   ]
+  },
+  "2": {
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Discernment"
+   ]
+  },
+  "3": {
+   "level": "Beginner",
+   "dimensions": [
+    "Description",
+    "Delegation"
+   ]
+  },
+  "4": {
+   "level": "Beginner",
+   "dimensions": [
+    "Description"
+   ]
+  },
+  "5": {
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ]
+  },
+  "6": {
+   "level": "Intermediate",
+   "dimensions": [
+    "Description"
+   ]
+  },
+  "7": {
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Description"
+   ]
+  },
+  "8": {
+   "level": "Beginner",
+   "dimensions": [
+    "Description"
+   ]
+  },
+  "9": {
+   "level": "Intermediate",
+   "dimensions": [
+    "Description"
+   ]
+  },
+  "10": {
+   "level": "Intermediate",
+   "dimensions": [
+    "Discernment",
+    "Delegation"
+   ]
+  },
+  "11": {
+   "level": "Intermediate",
+   "dimensions": [
+    "Delegation",
+    "Systems"
+   ]
+  },
+  "12": {
+   "level": "Intermediate",
+   "dimensions": [
+    "Diligence",
+    "Delegation"
+   ]
+  },
+  "13": {
+   "level": "Advanced",
+   "dimensions": [
+    "Automation and building",
+    "Systems"
+   ]
+  },
+  "14": {
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ]
+  },
+  "15": {
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation"
+   ]
+  },
+  "16": {
+   "level": "Beginner",
+   "dimensions": [
+    "Delegation",
+    "Diligence"
+   ]
+  },
+  "17": {
+   "level": "Beginner",
+   "dimensions": [
+    "Description",
+    "Systems"
+   ]
+  }
+ }
+}

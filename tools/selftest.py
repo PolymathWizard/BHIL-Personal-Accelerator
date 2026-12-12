@@ -25,6 +25,8 @@ import check_package  # noqa: E402
 import dash_gate  # noqa: E402
 import folders  # noqa: E402
 import package_skill  # noqa: E402
+import resources  # noqa: E402
+import resources_lib  # noqa: E402
 import timelog  # noqa: E402
 import validate  # noqa: E402
 
@@ -230,6 +232,48 @@ class PackageCheckTests(unittest.TestCase):
     def test_beginner_cap_is_enforced(self):
         """Prevents overwhelming a Beginner with a ten-item opportunity list."""
         self.assertTrue(any("cap" in f for f in check_package.check(self.good(), CANON, "beginner")))
+
+
+class ResourceLibraryTests(unittest.TestCase):
+    def test_quadra_scores_reproduce_from_metrics_and_weights(self):
+        """Prevents publishing a score table whose totals do not follow from its own metric values and weights."""
+        quadra, directory, findings = resources_lib.load_quadra()
+        self.assertEqual(findings, [])
+        self.assertEqual(len(quadra), 17)
+        top = min(quadra, key=lambda r: r["rank"])
+        self.assertEqual((top["name"], top["quadrant"]), ("OpenAI Academy", "Leader"))
+        self.assertGreater(len(directory), 40)
+
+    def test_quadrant_follows_the_midline(self):
+        """Prevents a resource being labelled a Leader when one of its axes is under the 65 midline."""
+        self.assertEqual(resources_lib.quadrant(80.3, 61.8), "Challenger")
+        self.assertEqual(resources_lib.quadrant(63.0, 84.3), "Visionary")
+        self.assertEqual(resources_lib.quadrant(65.0, 65.0), "Leader")
+        self.assertEqual(resources_lib.quadrant(63.0, 56.8), "Niche Player")
+
+    def test_library_and_validator_agree(self):
+        """Prevents a malformed supplement entry or internal strategy text from reaching the published library."""
+        self.assertEqual(validate.check_resources(), [])
+
+    def test_finder_filters_and_never_recommends_unopened_addresses_when_asked(self):
+        """Prevents the finder from returning an entry whose address nobody opened when --confirmed is set."""
+        data = resources.load()
+        rows = resources.pick(data["resources"], level="beginner", free=True, confirmed=True)
+        self.assertTrue(rows)
+        self.assertTrue(all(r["level"] == "Beginner" and r["free"] and r["url_status"] != "not_opened" for r in rows))
+        lead = resources.pick(data["resources"], dimension="discernment")
+        self.assertEqual(lead[0]["dimensions"][0], "Discernment")
+
+    def test_free_trial_is_not_free(self):
+        """Prevents a paid subscription with a free trial being offered to someone who asked for free resources."""
+        self.assertFalse(resources_lib.is_free("Subscription; 1-month free trial [U]"))
+        self.assertTrue(resources_lib.is_free("Free to audit; paid certificate [C]"))
+        self.assertFalse(resources_lib.is_free("$49/month after 7-day trial"))
+
+    def test_finder_empty_result_is_inconclusive(self):
+        """Prevents an empty filter result reading as 'no such resource exists'."""
+        data = resources.load()
+        self.assertIn("INCONCLUSIVE", resources.render(data, resources.pick(data["resources"], level="expert", free=True)))
 
 
 class RepoTests(unittest.TestCase):

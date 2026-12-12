@@ -7,6 +7,7 @@
     python3 accelerate.py chats conversations.json what do I keep asking for?
     python3 accelerate.py score my-tasks.csv       rank my tasks
     python3 accelerate.py check my-package.md      check a finished package
+    python3 accelerate.py resources --level beginner --free
 
 Each command runs the matching script in skills/personal-accelerator/scripts.
 Add --help after any command for its options. Stdlib only. No network.
@@ -24,6 +25,7 @@ COMMANDS = {
     "chats": ("chats", "Find topics and requests you repeat in a chat export"),
     "score": ("score", "Score and rank a task inventory"),
     "check": ("check_package", "Check a finished implementation package"),
+    "resources": ("resources", "Find a course or guide for your level and your biggest gap"),
 }
 
 

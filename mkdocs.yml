@@ -59,6 +59,12 @@ nav:
       - Intermediate library: prompts/library/intermediate.md
       - Advanced library: prompts/library/advanced.md
       - Expert library: prompts/library/expert.md
+  - Learning resources:
+      - Where to go next: resources/index.md
+      - Resource library: resources/library.md
+      - By level and by gap: resources/by-level.md
+      - QUADRA report: resources/quadra-report.md
+      - Verification supplement: resources/supplement.md
   - Reference:
       - Scoring rubric: reference/rubric.md
       - The four levels: reference/levels.md

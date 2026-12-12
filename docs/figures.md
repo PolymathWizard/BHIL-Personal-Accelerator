@@ -1,6 +1,6 @@
 # Figures
 
-Thirteen support graphics explain the Personal Accelerator: the method, the scoring, the levels, a worked example, privacy, tooling and support. They follow the BHIL Brand Guidelines v1.0 register on a white ground. Each title states the finding, not the chart type.
+Fourteen support graphics explain the Personal Accelerator: the method, the scoring, the levels, a worked example, privacy, tooling, support and the learning-resource market. They follow the BHIL Brand Guidelines v1.0 register on a white ground. Each title states the finding, not the chart type.
 
 | ID | Finding | Covers | File | Drawn from |
 | --- | --- | --- | --- | --- |
@@ -17,6 +17,7 @@ Thirteen support graphics explain the Personal Accelerator: the method, the scor
 | SG11 | Four ways in, from one prompt to the full skill | Getting started | `SG11_ways-in` | Hand-written |
 | SG12 | Every thirty days: compare, retire, and compound one lesson | Sustain | `SG12_re-audit-loop` | Day counts from the canon |
 | SG13 | Five kinds of problem, and where each one goes | Support | `SG13_support-routing` | Hand-written |
+| SG14 | Three free vendor academies lead, and none of them is neutral | Resource library | `SG14_quadra-quadrant` | The score tables in `docs/resources/quadra-report.md` |
 
 ## Where each figure is used
 
@@ -35,6 +36,7 @@ Thirteen support graphics explain the Personal Accelerator: the method, the scor
 | SG11 | Start here | Getting started |
 | SG12 | The method | The method |
 | SG13 | Getting help | Support, and `SUPPORT.md` |
+| SG14 | Learning resources | Learning resources, Resource library, QUADRA report |
 
 The validator fails if a figure has no SVG pair, is missing from the table above, or is not used on any page.
 
@@ -52,7 +54,7 @@ The film follows the same register as the figures, with navy and paper scenes al
 
 - `docs/assets/figures/png/` holds 1520 by 920 pixel PNGs, twice the size of the 760 by 460 canvas. Use these in slides and in Markdown.
 - `docs/assets/figures/svg/` holds the source vectors with the three brand fonts embedded.
-- `docs/assets/figures/src/support_graphics.py` regenerates all thirteen.
+- `docs/assets/figures/src/support_graphics.py` regenerates all fourteen.
 
 ## Register
 
@@ -72,7 +74,7 @@ The figure generator is the one script in this repository that is not stdlib-onl
 ```bash
 cd docs/assets/figures/src
 npm i @fontsource/newsreader @fontsource/ibm-plex-sans @fontsource/ibm-plex-mono
-python3 support_graphics.py            # all thirteen
+python3 support_graphics.py            # all fourteen
 python3 support_graphics.py SG02 SG03  # only these
 ```
 
@@ -94,7 +96,8 @@ Ten figures read the canon or the worked example when they are generated, so the
 | The consent rules or the tools' behaviour change | SG08 | Hand-written: edit the lists in the script |
 | A tool rung is added or renamed | SG09 | Hand-written |
 | Install paths or issue forms change | SG11, SG13 | Hand-written |
-| The canon version or status changes | All thirteen | The source line on every figure carries the version |
+| The QUADRA score tables change | SG14 | The title names the finding, so reread it |
+| The canon version or status changes | SG01 to SG13 | The source line on every figure carries the version |
 
 ## Using the figures elsewhere
 

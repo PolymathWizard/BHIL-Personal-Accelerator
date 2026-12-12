@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Learning-resource library in `docs/resources/`: a help page with start-here paths, the full library, a by-level and by-gap view, the public copy of the BHIL QUADRA report on the AI-at-work learning market (17 scored resources, every metric score, profiles, gaps and a 49-row directory), and a verification supplement with 37 verified additions, eight corrections and a could-not-verify list
+- The build re-computes every QUADRA score from its metric values and weights and fails if a total does not reproduce
+- New `resources` command and a tenth skill reference, so step P10 can recommend at most two resources for a person's level and biggest gap
+- SG14, the QUADRA quadrant chart; `data/quadra-scores.csv` for reuse
+- Six new regression tests (43 in total)
+
 - Thirteen support graphics (SG01 to SG13) as PNG and SVG in `docs/assets/figures/`, in the BHIL Brand Guidelines v1.0 register, ten of them drawn from the canon or the worked example
 - README rebuilt around the figures, with a jump list and a Getting help section
 - `SUPPORT.md`, a Support page and a Figures page in the documentation, issue-form contact links and a label taxonomy
